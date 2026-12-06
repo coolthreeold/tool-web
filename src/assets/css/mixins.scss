@@ -1,0 +1,118 @@
+// Copyright (c) 2026 cdt0628@gmail.com
+//
+// This software is released under the MIT License.
+// https://opensource.org/licenses/MIT
+
+/**
+ * transition 组件样式 水平滑动
+ * @param {string} name - slide-x
+ * @param {string} mode - out-in
+ */
+@mixin slide-x() {
+  .slide-x-enter-active {
+    transition: all 0.3s ease;
+  }
+
+  .slide-x-leave-active {
+    transition: all 0.25s ease;
+  }
+
+  .slide-x-enter-from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+
+  .slide-x-leave-to {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+}
+
+/**
+  * transition 柔和缩放+淡入 scale-fade
+  * @param {string} name - scale-fade
+  * @param {string} mode - out-in
+ */
+@mixin scale-fade() {
+  .scale-fade-enter-active {
+    transition: all 0.3s ease;
+  }
+
+  .scale-fade-leave-active {
+    transition: all 0.25s ease;
+  }
+
+  .scale-fade-enter-from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  .scale-fade-leave-to {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+}
+
+/**
+  * transition 弹跳回弹 bounce-soft
+  * @param {string} name - bounce-soft
+  * @param {string} mode - out-in
+ */
+@mixin bounce-soft() {
+  .bounce-soft-enter-active {
+    animation: bounceSoftIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .bounce-soft-leave-active {
+    animation: bounceSoftOut 0.25s ease;
+  }
+
+  @keyframes bounceSoftIn {
+    0% {
+      opacity: 0;
+      transform: scale(0.75);
+    }
+
+    70% {
+      transform: scale(1.03);
+    }
+
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes bounceSoftOut {
+    0% {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    100% {
+      opacity: 0;
+      transform: scale(0.85);
+    }
+  }
+}
+
+/**
+  * transition 从上滑入 slide-down
+  * @param {string} name - slide-down
+  * @param {string} mode - out-in
+ */
+@mixin slide-down() {
+  .slide-down-enter-active {
+    transition: all 0.35s ease;
+  }
+
+  .slide-down-leave-active {
+    transition: all 0.25s ease;
+  }
+
+  .slide-down-enter-from,
+  .slide-down-leave-to {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}

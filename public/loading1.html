@@ -1,0 +1,148 @@
+<style data-app-loading="inject-css">
+  html {
+    line-height: 1.15;
+  }
+
+  .loading {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: #f7f8fa;
+  }
+
+  .loading.hidden {
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s ease-out;
+  }
+
+  .dark .loading {
+    background: #0d0d10;
+  }
+
+  /* 几何加载主体 */
+  .gear-spinner {
+    position: relative;
+    width: 64px;
+    height: 64px;
+  }
+
+  /* 外层轨道圆环 */
+  .gear-spinner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(99, 102, 241, 0.15);
+  }
+
+  /* 渐变流光弧 */
+  .gear-spinner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(transparent 0%, transparent 60%, #6366f1 80%, #22d3ee 100%);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+    animation: spin 1.1s linear infinite;
+  }
+
+  /* 内部跳动方块 */
+  .inner-block {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    background: linear-gradient(135deg, #6366f1, #22d3ee);
+    transform: translate(-50%, -50%);
+    animation: blockPulse 1.1s ease-in-out infinite;
+  }
+
+  /* 底部呼吸光点 */
+  .dots {
+    display: flex;
+    gap: 8px;
+    margin-top: 28px;
+  }
+
+  .dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #6366f1;
+    animation: dotBounce 1.1s ease-in-out infinite;
+  }
+
+  .dots span:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+
+  .dots span:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+
+  .title {
+    margin-top: 16px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    color: rgb(0 0 0 / 55%);
+  }
+
+  .dark .title {
+    color: rgb(255 255 255 / 70%);
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes blockPulse {
+    0%,
+    100% {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+
+    50% {
+      transform: translate(-50%, -50%) scale(0.7);
+      opacity: 0.6;
+    }
+  }
+
+  @keyframes dotBounce {
+    0%,
+    100% {
+      transform: translateY(0);
+      opacity: 0.4;
+    }
+
+    50% {
+      transform: translateY(-6px);
+      opacity: 1;
+    }
+  }
+</style>
+
+<div class="loading" id="__app-loading__">
+  <div class="gear-spinner">
+    <div class="inner-block"></div>
+  </div>
+  <div class="dots">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <div class="title">LOADING</div>
+</div>

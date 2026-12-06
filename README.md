@@ -1,0 +1,7 @@
+# Vue3 + TypeScript + Vite 项目
+> **该项目仅用于展示个人作品使用**,后续会持续更新,后面也会更新后端使项目更完整,后端采用 Nestjs + Mysql + TypeScript 技术栈
+
+## 项目介绍
+> 项目主要用于管理工具的使用
+> 项目采用 Vue3 + TypeScript + Vite 技术栈
+> 项目采用 NaiveUI 组件库

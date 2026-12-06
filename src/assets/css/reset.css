@@ -1,0 +1,46 @@
+/* 现代推荐的CSS Reset组合 */
+:root {
+  --font-family: system-ui, sans-serif;
+  --font-size: 16px;
+  --line-height: 1.5;
+  --color-text: #333;
+  --color-background: #fff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: var(--font-size);
+  font-family: var(--font-family);
+  line-height: var(--line-height);
+  color: var(--color-text);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* 移除列表样式但保留语义 */
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+}

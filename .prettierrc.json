@@ -1,0 +1,8 @@
+{
+  "semi": true,
+  "singleQuote": false,
+  "space-before-function-paren": "ignore",
+  "printWidth": 999,
+  "trailingComma": "none",
+  "bracketSpacing": true
+}
