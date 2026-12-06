@@ -8,8 +8,8 @@ let loadingDomEl: HTMLElement | null = null;
 export async function injectGlobalLoading() {
   if (injected) return;
   try {
-    const base = import.meta.env.BASE_URL;
-    const res = await fetch(`${base}loading.html`);
+    const base = import.meta.env.VITE_BASE_URL;
+    const res = await fetch(`${base}/loading.html`);
     if (!res.ok) throw new Error("loading.html 获取失败");
     const htmlText = await res.text();
 

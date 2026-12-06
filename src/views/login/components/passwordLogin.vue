@@ -13,15 +13,16 @@
 import { ref } from "vue";
 import { CustomForm } from "@/components/index.ts";
 import { CustomFormColumnType, type CustomFormColumn } from "@/components/index.ts";
-import { type FormValidationError } from "naive-ui";
+import { type FormValidationError, useMessage } from "naive-ui";
+import { login, type LoginParams } from "@/api/login/index.ts";
 
 defineOptions({
   name: "PasswordLogin"
 });
 
-const formState = ref({
-  username: "",
-  password: ""
+const formState = ref<LoginParams>({
+  username: "123",
+  password: "123"
 });
 
 const columns = ref<CustomFormColumn[]>([
@@ -72,12 +73,19 @@ const rules = ref({
 });
 
 const customFormRef = ref();
-let level = ref(0);
+const message = useMessage();
 const handleLogin = () => {
-  level.value += 1;
   customFormRef.value?.validate((error: Array<FormValidationError>) => {
     if (!error) {
-      console.log("登录成功");
+      const { username, password } = formState.value;
+      login({
+        username,
+        password,
+      }).then(res => {
+        if (res.code === 200) {
+          message.success("登录成功!");
+        }
+      });
       return;
     }
   });

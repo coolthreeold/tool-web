@@ -78,23 +78,41 @@ export default ({ mode }: ConfigEnv) => {
           drop_debugger: true
         }
       },
+      assetsInlineLimit: 0,
       chunkSizeWarningLimit: 800,
       rollupOptions: {
         // 分包策略，拆分第三方依赖，避免单包过大
         output: {
+          codeSplitting: true,
           chunkFileNames: "assets/js/[name]-[hash].js",
           entryFileNames: "assets/js/[name]-[hash].js",
           assetFileNames: "assets/[ext]/[name]-[hash].[ext]",
           manualChunks(id) {
+            if (id.includes("naive-ui")) {
+              return "naive-ui";
+            }
+
             if (id.includes("node_modules")) {
-              // naive-ui、vue等单独拆包
-              if (id.includes("naive-ui")) return "naive-ui";
-              if (id.includes("vue")) return "vue-vendor";
               return "vendor";
             }
           }
         }
       }
-    }
+    },
+    server: {
+      proxy: {
+        "/tool/api": {
+          target: env.VITE_SERVER,
+          changeOrigin: true,
+          rewrite: path => {
+            const out = path.replace(/^\/tool\/api/, env.VITE_BASE_URL);
+            console.log("proxy in :", path);
+            console.log("proxy out:", out);
+
+            return out;
+          }
+        },
+      },
+    },
   });
 };
