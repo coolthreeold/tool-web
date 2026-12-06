@@ -21,8 +21,8 @@ defineOptions({
 });
 
 const formState = ref<LoginParams>({
-  username: "123",
-  password: "123"
+  username: "admin",
+  password: "admin123"
 });
 
 const columns = ref<CustomFormColumn[]>([
