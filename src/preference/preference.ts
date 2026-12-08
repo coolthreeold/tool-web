@@ -120,7 +120,7 @@ export class PreferenceStorage {
     }
   }
 
-  // 保存 preference
+  // 保存 preference (持久化)
   save(preference: Preference) {
     try {
       this.preference = preference;

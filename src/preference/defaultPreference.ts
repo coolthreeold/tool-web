@@ -1,11 +1,11 @@
-import type { Preference } from "./types.ts";
+import { type Preference } from "./types.ts";
 import { deepClone } from "@/utils/Common.ts";
 
 export const defaultPreference: Preference = {
   // 系统偏好配置
   app: {
     version: "",
-    layout: "normal",
+    layout: "vertical",
     virificationCodeTime: 0,
     virificationSeconds: 0,
   },
@@ -18,6 +18,7 @@ export const defaultPreference: Preference = {
     name: "",
     key: null,
     themeMode: null,
+    themeFollowSystem: true,
   },
   // logo 配置
   logo: {
@@ -32,7 +33,9 @@ export const defaultPreference: Preference = {
   // 侧边栏配置
   siderBar: {
     show: true,
-    mode: "normal"
+    mode: "normal",
+    collapsed: false,
+    isDark: false,
   },
   // 头部配置
   header: {
@@ -43,11 +46,6 @@ export const defaultPreference: Preference = {
     showLanguage: true,
     showSearch: true
   },
-  // 页脚配置
-  footer: {
-    show: true,
-    height: 60
-  }
 };
 
 export const deepCloneDefaultPreference = () => deepClone<Preference>(defaultPreference);

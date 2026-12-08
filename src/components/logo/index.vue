@@ -3,12 +3,12 @@
 -->
 <template>
   <div v-show="showLogo" :style="wrapperStyle" class="logo">
-    <div class="logo-icon">
+    <div v-show="props.showIcon" class="logo-icon">
       <span>&lt;/&gt;</span>
     </div>
 
-    <div v-show="showTitle" class="logo__title">
-      <h1>{{ props.title }}</h1>
+    <div v-show="props.showTitle" class="logo__title">
+      <h1 :style="{ fontSize: props.fontSize }">{{ props.title }}</h1>
     </div>
   </div>
 </template>
@@ -25,34 +25,30 @@ interface Props {
   title?: string;
   size?: number;
   showSub?: boolean;
+  showIcon?: boolean;
   // 周期 s
   floatDuration?: number;
-  // 上浮 px
-  floatY?: number;
-  // 最小缩放
-  floatScale?: number;
+  fontSize?: string;
+  showTitle?: boolean;
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  size: 96,
+  size: 40,
   floatDuration: 1.8,
-  floatY: 6,
-  floatScale: 0.96,
-  title: import.meta.env.VITE_APP_TITLE
+  title: import.meta.env.VITE_APP_TITLE,
+  fontSize: "32px",
+  showIcon: true,
+  showTitle: true,
 });
 
 const wrapperStyle = computed(() => {
   return {
     "--base-size": `${props.size}px`,
-    "--float-duration": `${props.floatDuration}s`,
-    "--float-y": `${props.floatY}px`,
-    "--float-scale": props.floatScale
   };
 });
 
 const preference = usePreference();
 const showLogo = computed(() => preference.preference.logo.show);
-const showTitle = computed(() => preference.preference.logo.showText);
 </script>
 
 <style scoped lang="scss">
@@ -60,10 +56,12 @@ const showTitle = computed(() => preference.preference.logo.showText);
   display: flex;
   align-items: center;
   cursor: default;
+  overflow: hidden;
 
   .logo-icon {
-    width: calc(var(--base-size) * 0.7);
-    height: calc(var(--base-size) * 0.7);
+    width: var(--base-size);
+    height: var(--base-size);
+    min-width: var(--base-size);
     font-family: "Fira Code", monospace;
     -webkit-text-stroke-width: 1px;
     -webkit-text-stroke-color: var(--n-text-color);
@@ -75,7 +73,6 @@ const showTitle = computed(() => preference.preference.logo.showText);
     box-shadow:
       0 8px 18px rgba(79, 110, 247, 0.35),
       inset 0 1px 0 rgba(255, 255, 255, 0.4);
-    animation: logoFloat var(--float-duration) ease-in-out infinite;
   }
 
   .logo__title {
@@ -83,23 +80,11 @@ const showTitle = computed(() => preference.preference.logo.showText);
     font-size: 16px;
     font-weight: 700;
     line-height: normal;
+    padding-top: 4px;
     color: var(--n-text-color);
-  }
-}
-
-@keyframes ringSpin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes logoFloat {
-  0%,
-  100% {
-    transform: translateY(0) scale(1);
-  }
-  50% {
-    transform: translateY(var(--float-y)) scale(var(--float-scale));
+    animation: all .5s ease-in-out;
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
 }
 </style>

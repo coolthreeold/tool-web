@@ -3,8 +3,9 @@ import lightOrange from "./modules/lightOrange.ts";
 import lightPink from "./modules/lightPink.ts";
 import lightPurple from "./modules/lightPurple.ts";
 import lightCyan from "./modules/lightCyan.ts";
+import lightTwilightPurple from "./modules/lightTwilightPurple.ts";
 import { ThemeModuleMaps, type ThemeModuleMapKey } from "./modules/types.ts";
-import type { ThemeModeType } from "@/preference/index.ts";
+import { type ThemeModeType } from "@/preference/index.ts";
 
 export const themeMaps = {
   [ThemeModuleMaps["light-blue"]]: lightBlue,
@@ -12,6 +13,7 @@ export const themeMaps = {
   [ThemeModuleMaps["light-pink"]]: lightPink,
   [ThemeModuleMaps["light-purple"]]: lightPurple,
   [ThemeModuleMaps["light-cyan"]]: lightCyan,
+  [ThemeModuleMaps["light-twilight-purple"]]: lightTwilightPurple,
 };
 
 interface Common {
@@ -19,7 +21,7 @@ interface Common {
 }
 
 type ThemeOverrideCommon = {
-  common: Common;
+  common?: Common;
 }
 
 export type ThemeOverrides = {
@@ -32,7 +34,7 @@ const keys = [
   "DynamicTags", "Empty", "Form", "Input", "InputNumber", "InputOtp", "Mention",
   "Pagination", "Popselect", "Radio", "Rate", "Result", "Select", "Skeleton",
   "Space", "Switch", "Table", "Tabs", "Tag", "TimePicker", "Transfer", "Tree",
-  "TreeSelect",
+  "TreeSelect"
 ];
 
 export const transitionOverrides = (themeModuleKey: ThemeModuleMapKey, themeMode: ThemeModeType): ThemeOverrideCommon => {
@@ -68,6 +70,8 @@ export const setThemeOverrides = (themeModuleKey: ThemeModuleMapKey, themeMode: 
   keys.forEach(key => {
     themeOverrides[key] = overrides;
   });
+
+  themeOverrides.common = overrides.common!;
 
   return themeOverrides;
 };

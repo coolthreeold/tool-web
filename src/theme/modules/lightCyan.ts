@@ -5,7 +5,7 @@ export default {
   key: ThemeModuleMaps["light-cyan"],
   light: {
     color: "#13C2C2",
-    baseColor: "#f5f7fa",
+    baseColor: "#c8c5be",
     primary: { color: "#13C2C2", colorHover: "#36CFC9", colorPressed: "#08979C", colorSuppl: "#5CDBD3" },
     warning: { color: "#FA8C16", colorHover: "#FFA940", colorPressed: "#D46B08", colorSuppl: "#FFA940" },
     success: { color: "#52C41A", colorHover: "#73D13D", colorPressed: "#389E0D", colorSuppl: "#73D13D" },

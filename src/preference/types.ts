@@ -2,9 +2,13 @@
 import { type ThemeModuleMapKey } from "@/theme/index.ts";
 
 export const LayoutMode = {
-  normal: "normal",
+  // 常规
+  vertical: "vertical",
+  // 水平  header 菜单时显示
   horizontal: "horizontal",
+  // 侧边
   sider: "sider",
+  // 混合
   mixture: "mixture",
 } as const;
 
@@ -14,11 +18,9 @@ export const ThemeMode = {
   light: "light",
 } as const;
 
-// 侧边栏类型 常规 | 图标 | 文字 | 双列
+// 侧边栏类型 常规 | 图标 | 双列
 export const SiderBarMode = {
   normal: "normal",
-  icon: "icon",
-  text: "text",
   "double-column": "double-column",
 } as const;
 
@@ -48,6 +50,8 @@ export interface PreferenceLanguage {
 export interface PreferenceTheme {
   // 主题类型
   themeMode: ThemeModeType | null;
+  // 跟随系统
+  themeFollowSystem: boolean;
   // 主题名称
   name: string;
   // 主题 key
@@ -75,7 +79,11 @@ export interface PreferenceSiderBar {
   // 是否显示侧边栏
   show: boolean;
   // 是否显示图标
-  mode: LayoutModeType;
+  mode: SiderBarModeType;
+  // 是否折叠
+  collapsed: boolean;
+  // 是否暗黑
+  isDark: boolean;
 }
 
 // header 配置类型
@@ -95,12 +103,12 @@ export interface PreferenceHeader {
 }
 
 // footer 配置类型
-export interface PreferenceFooter {
-  // 是否显示 footer
-  show: boolean;
-  // 高度
-  height: number;
-}
+// export interface PreferenceFooter {
+//   // 是否显示 footer
+//   show: boolean;
+//   // 高度
+//   height: number;
+// }
 
 export interface Preference {
   app: PreferenceApp;
@@ -110,7 +118,7 @@ export interface Preference {
   breadcrumb: PreferenceBreadcrumb;
   header: PreferenceHeader;
   siderBar: PreferenceSiderBar;
-  footer: PreferenceFooter;
+  // footer: PreferenceFooter;
 }
 
 export type DeepPartial<T> = {

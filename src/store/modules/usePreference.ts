@@ -1,3 +1,4 @@
+import { computed, ref, type Ref, type ComputedRef } from "vue";
 import { defineStore } from "pinia";
 import { deepCloneDefaultPreference, preferenceStorage, ThemeMode } from "@/preference/index.ts";
 import { lightTheme, darkTheme, useOsTheme } from "naive-ui";
@@ -8,80 +9,149 @@ import { setThemeOverrides, type ThemeModuleMapKey } from "@/theme/index.ts";
 export type Theme = GlobalTheme;
 
 export interface UsePreferenceState {
-  preference: Preference;
-  // theme: GlobalTheme | null;
-  themeOverrides: GlobalThemeOverrides | null;
-  interval: number | null;
+  preference: Ref<Preference>;
+  isDark: ComputedRef<boolean>;
+  themeMode: ComputedRef<ThemeModeType>;
+  theme: ComputedRef<GlobalTheme>;
+  interval: Ref<number | null>;
+  themeOverrides: Ref<GlobalThemeOverrides | null>;
+  initPreference: () => void;
+  savePreference: () => void;
+  updateApp: (payload: Partial<Preference["app"]>) => void;
+  updateTheme: (payload: Partial<Preference["theme"]>) => void;
+  updateHeader: (payload: Partial<Preference["header"]>) => void;
+  updateSiderBar: (payload: Partial<Preference["siderBar"]>) => void;
+  updateThemeOverrides: (key: ThemeModuleMapKey | null) => void;
+  virificationCodeCountDown: () => void;
+  resetPreference: () => void;
+  clear: () => void;
 }
 
-const osTheme = useOsTheme();
+export const usePreference = defineStore("preference", (): UsePreferenceState => {
+  const preference = ref<Preference>({} as Preference);
+  const osTheme = useOsTheme();
 
-export const usePreference = defineStore("preference", {
-  state: (): UsePreferenceState => ({
-    preference: {} as Preference,
-    // theme: null,
-    /**
+  const isDark = computed((): boolean => {
+    return preference.value.theme.themeMode === ThemeMode.dark;
+  });
+
+  // 主题模式 light | dark
+  const themeMode = computed((): ThemeModeType  => {
+    if (preference.value.theme.themeFollowSystem) {
+      return osTheme.value ?? ThemeMode.light;
+    }
+
+    return preference.value.theme.themeMode ?? ThemeMode.light;
+  });
+
+  const theme = computed((): GlobalTheme => {
+    return isDark.value ? darkTheme : lightTheme;
+  });
+
+  // 初始化偏好设置
+  const initPreference = () => {
+    preference.value = preferenceStorage.get();
+    if (preference.value.theme.themeMode === null || preference.value.theme.themeFollowSystem) {
+      preference.value.theme.themeMode = osTheme.value || ThemeMode.light;
+    }
+
+    updateThemeOverrides();
+  };
+
+  // 持久化偏好设置
+  const savePreference = () => {
+    preferenceStorage.save(preference.value!);
+  };
+
+  const resetPreference = () => {
+    preference.value = deepCloneDefaultPreference();
+    themeOverrides.value = null;
+    interval.value = null;
+    savePreference();
+  };
+
+  const clear = () => {
+    preference.value = {} as Preference;
+    themeOverrides.value = null;
+    interval.value = null;
+  };
+
+  // =================== 模块 path =========================
+  // app 模块
+  const updateApp = (payload: Partial<Preference["app"]>) => {
+    Object.assign(preference.value.app ?? {}, payload);
+    savePreference();
+  };
+
+  // 主题模块
+  const updateTheme = (payload: Partial<Preference["theme"]>) => {
+    Object.assign(preference.value.theme ?? {}, payload);
+    savePreference();
+  };
+
+  // 侧边栏模块
+  const updateSiderBar = (payload: Partial<Preference["siderBar"]>) => {
+    Object.assign(preference.value.siderBar ?? {}, payload);
+    savePreference();
+  };
+
+  // 导航栏模块
+  const updateHeader = (payload: Partial<Preference["header"]>) => {
+    Object.assign(preference.value.header ?? {}, payload);
+    savePreference();
+  };
+
+  // =================== 自定义主题配置 =========================
+  /**
    * js 文件下使用这个做类型提示
    * @type import('naive-ui').GlobalThemeOverrides
    */
-    themeOverrides: null,
-    interval: null,
-  }),
-  getters: {
-    theme(): GlobalTheme {
-      return this.preference?.theme.themeMode === ThemeMode.dark ? darkTheme : lightTheme;
-    },
-    isDark(): boolean {
-      return this.preference?.theme.themeMode === ThemeMode.dark;
-    },
-    themeMode(): ThemeModeType {
-      return (this.preference?.theme.themeMode ?? osTheme.value) || ThemeMode.light;
+  const themeOverrides = ref<GlobalThemeOverrides | null>(null);
+  const updateThemeOverrides = (key: ThemeModuleMapKey | null = null) => {
+    if (key === null) {
+      themeOverrides.value = null;
+      return;
     }
-  },
-  actions: {
-    init() {
-      this.preference = preferenceStorage.get();
-      this.updateTheme();
-      this.setThemeOverrides(this.preference.theme.key);
-    },
-    save() {
-      preferenceStorage.save(this.preference!);
-    },
-    reset() {
-      this.preference = deepCloneDefaultPreference();
-      preferenceStorage.save(this.preference);
-    },
-    updateTheme() {
-      this.save();
-      // 合并 themeOverrides
-      this.setThemeOverrides(this.preference.theme.key);
-    },
-    // 验证码倒计时
-    virificationCodeCountDown() {
-      if (this.interval) return;
-      if (this.preference?.app.virificationCodeTime === 0) this.preference!.app.virificationCodeTime = Date.now();
-      preferenceStorage.save(this.preference);
 
-      this.interval = setInterval(() => {
-        const seconds = 60 - (Date.now() - this.preference!.app.virificationCodeTime) / 1000;
-        this.preference!.app.virificationSeconds = Number(seconds.toFixed(0));
-        if (this.preference!.app.virificationSeconds <= 0 && this.interval) {
-          clearInterval(this.interval);
-          this.interval = null;
-          this.preference!.app.virificationCodeTime = 0;
-          this.preference!.app.virificationSeconds = 0;
+    themeOverrides.value = setThemeOverrides(key, themeMode.value);
+  };
+
+  // =================== 倒计时 =========================
+  const interval = ref<number | null>(null);
+  const virificationCodeCountDown = () => {
+      if (interval.value) return;
+      if (preference.value.app.virificationCodeTime === 0) preference.value!.app.virificationCodeTime = Date.now();
+      preferenceStorage.save(preference.value!);
+
+      interval.value = setInterval(() => {
+        const seconds = 60 - (Date.now() - preference.value!.app.virificationCodeTime) / 1000;
+        preference.value!.app.virificationSeconds = Number(seconds.toFixed(0));
+        if (preference.value!.app.virificationSeconds <= 0 && interval.value) {
+          clearInterval(interval.value);
+          interval.value = null;
+          preference.value!.app.virificationCodeTime = 0;
+          preference.value!.app.virificationSeconds = 0;
         }
-        preferenceStorage.save(this.preference);
+        preferenceStorage.save(preference.value!);
       }, 1000);
-    },
-    // 设置 naive-ui themeOverrides
-    setThemeOverrides(key: ThemeModuleMapKey | null = null) {
-      if (key === null) {
-        this.themeOverrides = null;
-        return;
-      }
+    };
 
-      this.themeOverrides = setThemeOverrides(key, this.themeMode);
-    },
-  },
+  return {
+    preference,
+    theme,
+    isDark,
+    themeMode,
+    themeOverrides,
+    interval,
+    updateThemeOverrides,
+    virificationCodeCountDown,
+    updateApp,
+    updateTheme,
+    updateHeader,
+    updateSiderBar,
+    resetPreference,
+    initPreference,
+    savePreference,
+    clear,
+  };
 });

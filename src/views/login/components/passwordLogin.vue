@@ -5,7 +5,7 @@
   <div class="password-login">
     <CustomForm ref="customFormRef" v-model="formState" :columns="columns" :rules="rules" :show-label="false" />
 
-    <NButton type="primary" @click="handleLogin">登录</NButton>
+    <NButton secondary strong type="primary" @click="handleLogin">登录</NButton>
   </div>
 </template>
 
@@ -13,6 +13,7 @@
 import { ref } from "vue";
 import { CustomForm } from "@/components/index.ts";
 import { CustomFormColumnType, type CustomFormColumn } from "@/components/index.ts";
+import { useAuth } from "@/store/modules/useAuth.ts";
 import { type FormValidationError, useMessage } from "naive-ui";
 import { login, type LoginParams } from "@/api/login/index.ts";
 
@@ -74,6 +75,7 @@ const rules = ref({
 
 const customFormRef = ref();
 const message = useMessage();
+const authStore = useAuth();
 const handleLogin = () => {
   customFormRef.value?.validate((error: Array<FormValidationError>) => {
     if (!error) {
@@ -84,6 +86,8 @@ const handleLogin = () => {
       }).then(res => {
         if (res.code === 200) {
           message.success("登录成功!");
+          authStore.updateToken(res.data.token);
+          authStore.updateUserinfo(res.data.userinfo);
         }
       });
       return;

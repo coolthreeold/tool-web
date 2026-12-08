@@ -9,22 +9,14 @@
 
 <script setup lang="ts">
 import { RouterView } from "vue-router";
-import { useOsTheme } from "naive-ui";
 import { usePreference } from "@/store/modules/usePreference.ts";
-import { ThemeMode } from "@/preference/index.ts";
 
 defineOptions({
   name: "App"
 });
 
-const osTheme = useOsTheme();
 const preferenceStore = usePreference();
-preferenceStore.init();
-
-if (preferenceStore.preference.theme.themeMode === null) {
-  preferenceStore.preference.theme.themeMode = osTheme.value === ThemeMode.dark  ? ThemeMode.dark : ThemeMode.light;
-  preferenceStore.updateTheme();
-}
+preferenceStore.initPreference();
 </script>
 
 <style scoped lang="scss">

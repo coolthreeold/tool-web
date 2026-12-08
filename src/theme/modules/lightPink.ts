@@ -5,7 +5,7 @@ export default {
   key: ThemeModuleMaps["light-pink"],
   light: {
     color: "#EB2F96",
-    baseColor: "#f5f7fa",
+    baseColor: "#c8c5be",
     primary: { color: "#EB2F96", colorHover: "#F759AB", colorPressed: "#C41D7F", colorSuppl: "#F759AB" },
     warning: { color: "#FAAD14", colorHover: "#FFC53D", colorPressed: "#D48806", colorSuppl: "#FFC53D" },
     success: { color: "#52C41A", colorHover: "#73D13D", colorPressed: "#389E0D", colorSuppl: "#73D13D" },

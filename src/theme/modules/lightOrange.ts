@@ -5,7 +5,7 @@ export default {
   key: ThemeModuleMaps["light-orange"],
   light: {
     color: "#FA8C16",
-    baseColor: "#f5f7fa",
+    baseColor: "#c8c5be",
     primary: { color: "#FA8C16", colorHover: "#FFA940", colorPressed: "#D46B08", colorSuppl: "#FFA940" },
     warning: { color: "#FADB14", colorHover: "#FFE58F", colorPressed: "#D4B106", colorSuppl: "#FFE58F" },
     success: { color: "#52C41A", colorHover: "#73D13D", colorPressed: "#389E0D", colorSuppl: "#73D13D" },

@@ -1,0 +1,26 @@
+<svg width="100" height="70" viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg">
+  <!-- 左侧紫色侧边栏 -->
+  <rect x="3" y="3" width="22" height="64" rx="3" fill="var(--n-bar-color)" />
+
+  <!-- 侧边头像方块 -->
+  <rect x="8" y="6" width="12" height="12" rx="3" fill="#ffffff" />
+
+  <!-- 侧边四条条目 -->
+  <rect x="7" y="26" width="14" height="3" rx="2" fill="#f0f0ff" />
+  <rect x="7" y="34" width="14" height="3" rx="2" fill="#f0f0ff" />
+  <rect x="7" y="42" width="14" height="3" rx="2" fill="#f0f0ff" />
+  <rect x="7" y="50" width="14" height="3" rx="2" fill="#f0f0ff" />
+
+  <!-- 顶部标题栏 -->
+  <rect x="30" y="3" width="64" height="14" rx="2" fill="#1c1c28" />
+  <rect x="36" y="6" width="6" height="6" rx="1" fill="#ddd" />
+  <rect x="75" y="6" width="6" height="6" rx="1" fill="#ddd" />
+  <!-- <rect x="92" y="6" width="6" height="6" rx="1" fill="#ddd" /> -->
+
+  <!-- 右上两个卡片 -->
+  <rect x="30" y="19" width="30" height="20" rx="3" fill="#1c1c28" />
+  <rect x="66" y="19" width="31" height="20" rx="3" fill="#1c1c28" />
+
+  <!-- 下方长条区域 -->
+  <rect x="30" y="42" width="64" height="25" rx="3" fill="#1c1c28" />
+</svg>

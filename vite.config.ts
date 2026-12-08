@@ -2,6 +2,7 @@ import { loadEnv, type ConfigEnv } from "vite";
 import vue from "@vitejs/plugin-vue";
 import AutoImport from "unplugin-auto-import/vite";
 import Components from "unplugin-vue-components/vite";
+import svgLoader from "vite-svg-loader";
 import VitePluginVueDevTools from "vite-plugin-vue-devtools";
 import { NaiveUiResolver } from "unplugin-vue-components/resolvers";
 import { ViteImageOptimizer } from "vite-plugin-image-optimizer";
@@ -51,7 +52,8 @@ export default ({ mode }: ConfigEnv) => {
         },
         cache: false // 调试阶段关掉缓存，避免一直用旧结果
       }),
-      VitePluginVueDevTools()
+      VitePluginVueDevTools(),
+      svgLoader(),
     ],
     dev: {
       sourcemap: true // 开发环境开启sourcemap，方便调试

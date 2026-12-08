@@ -5,7 +5,7 @@ export default {
   key: ThemeModuleMaps["light-purple"],
   light: {
     color: "#7166F0",
-    baseColor: "#f5f7fa",
+    baseColor: "#c8c5be",
     primary: { color: "#7166F0", colorHover: "#9E96F8", colorPressed: "#5042E0", colorSuppl: "#857BF4" },
     warning: { color: "#F59F0A", colorHover: "#FBBF24", colorPressed: "#CE8509", colorSuppl: "#F6AA28" },
     success: { color: "#10B77F", colorHover: "#34D399", colorPressed: "#0D9B6C", colorSuppl: "#12D393" },

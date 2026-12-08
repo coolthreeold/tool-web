@@ -73,6 +73,4 @@ watch(
     }
   }
 }
-
-@include slide-x();
 </style>

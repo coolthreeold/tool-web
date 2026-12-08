@@ -3,7 +3,7 @@
 -->
 <template>
   <div :style="backgroudStyle" class="login">
-    <Logo :size="60" :float-y="-6" :float-scale="0.98" />
+    <Logo />
     <SwitchSetting />
     <Transition name="scale-fade" appear>
       <div class="login-inner">

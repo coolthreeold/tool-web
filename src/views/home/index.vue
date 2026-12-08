@@ -8,4 +8,9 @@ defineOptions({
 });
 </script>
 
-<style scoped lang="scss"></style>
+<style scoped lang="scss">
+.container {
+  height: 10000px;
+}
+
+</style>
