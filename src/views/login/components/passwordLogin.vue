@@ -10,12 +10,13 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { h, ref } from "vue";
 import { CustomForm } from "@/components/index.ts";
 import { CustomFormColumnType, type CustomFormColumn } from "@/components/index.ts";
 import { useAuth } from "@/store/modules/useAuth.ts";
-import { type FormValidationError, useMessage } from "naive-ui";
+import { type FormValidationError, NButton, useMessage, useNotification } from "naive-ui";
 import { login, type LoginParams } from "@/api/login/index.ts";
+import { useRouter } from "vue-router";
 
 defineOptions({
   name: "PasswordLogin"
@@ -76,6 +77,8 @@ const rules = ref({
 const customFormRef = ref();
 const message = useMessage();
 const authStore = useAuth();
+const router = useRouter();
+const notification = useNotification();
 const handleLogin = () => {
   customFormRef.value?.validate((error: Array<FormValidationError>) => {
     if (!error) {
@@ -88,9 +91,30 @@ const handleLogin = () => {
           message.success("登录成功!");
           authStore.updateToken(res.data.token);
           authStore.updateUserinfo(res.data.userinfo);
+          router.push("/");
         }
+      }).catch(() => {
+        const n = notification.create({
+          title: "登陆失败",
+          content: "是否直接进入首页，后续鉴权开发后将关闭此功能",
+          action: () => {
+            return h(NButton, {
+              text: true,
+              type: "primary",
+              onClick: () => {
+                router.push("/");
+                n.destroy();
+              }
+            },
+            {
+              default: () => {
+                return "跳转";
+              }
+            });
+          },
+          onClose: () => false,
+        });
       });
-      return;
     }
   });
 };

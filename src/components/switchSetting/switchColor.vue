@@ -101,11 +101,8 @@ const switchList = computed(() => {
 });
 
 const handleChange = (item: SwitchItem) => {
-  preference.preference.theme.name = item.name;
-  preference.preference.theme.key = item.key as ThemeModuleMapKey;
-  preference.preference.theme.themeMode = themeMode.value;
-  preference.setThemeOverrides(item.key as ThemeModuleMapKey);
-  preference.save();
+  preference.updateTheme({ name: item.name, key: item.key, themeMode: themeMode.value });
+  preference.updateThemeOverrides(item.key as ThemeModuleMapKey);
 };
 </script>
 

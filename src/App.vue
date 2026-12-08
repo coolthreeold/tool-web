@@ -2,7 +2,9 @@
   <n-config-provider :theme="preferenceStore.theme" :theme-overrides="preferenceStore.themeOverrides">
     <n-global-style />
     <n-message-provider>
-      <RouterView />
+      <n-notification-provider>
+        <RouterView />
+      </n-notification-provider>
     </n-message-provider>
   </n-config-provider>
 </template>

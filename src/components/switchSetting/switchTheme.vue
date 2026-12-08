@@ -34,8 +34,7 @@ const isSun = computed(() => {
 
 const handleThemeClick = throttle((e) => {
   toggleTheme(e);
-  preferenceStore.preference.theme.themeMode = isSun.value ? ThemeMode.dark : ThemeMode.light;
-  preferenceStore.updateTheme();
+  preferenceStore.updateTheme({ themeMode: isSun.value ? ThemeMode.dark : ThemeMode.light });
 }, 300);
 </script>
 

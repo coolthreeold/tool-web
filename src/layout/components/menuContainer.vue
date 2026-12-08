@@ -227,9 +227,15 @@ const handleExit = () => exit();
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+    flex-wrap: wrap-reverse;
     justify-content: space-between;
     padding: 12px 8px;
     overflow: hidden;
+
+    &.menu-function-expand {
+      flex-wrap: wrap;            // 展开时恢复正常换行
+      flex-direction: row-reverse;
+    }
   }
 }
 
