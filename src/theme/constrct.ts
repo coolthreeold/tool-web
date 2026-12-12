@@ -16,6 +16,8 @@ export const themeMaps = {
   [ThemeModuleMaps["light-twilight-purple"]]: lightTwilightPurple,
 };
 
+export type ComponentSize = "small" | "medim" | "large";
+
 interface Common {
   [key: string]: string;
 }
@@ -74,4 +76,14 @@ export const setThemeOverrides = (themeModuleKey: ThemeModuleMapKey, themeMode: 
   themeOverrides.common = overrides.common!;
 
   return themeOverrides;
+};
+
+export const setComponentOptions = (componentSize: ComponentSize) => {
+  return keys.reduce((prev, cur) => {
+    prev[cur] = {
+      size: componentSize,
+    };
+
+    return prev;
+  }, {} as { [key: string]: { size: ComponentSize } });
 };

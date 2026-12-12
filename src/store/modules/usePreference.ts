@@ -24,6 +24,7 @@ export interface UsePreferenceState {
   updateThemeOverrides: (key: ThemeModuleMapKey | null) => void;
   virificationCodeCountDown: () => void;
   resetPreference: () => void;
+  reset: () => void;
   clear: () => void;
 }
 
@@ -70,9 +71,15 @@ export const usePreference = defineStore("preference", (): UsePreferenceState =>
     savePreference();
   };
 
+  // 重置
+  const reset = () => {
+    preference.value = deepCloneDefaultPreference();
+    preference.value.theme.themeMode = osTheme.value || ThemeMode.light;
+    preferenceStorage.save(preference.value!);
+    updateThemeOverrides();
+  };
+
   const clear = () => {
-    preference.value = {} as Preference;
-    themeOverrides.value = null;
     interval.value = null;
   };
 
@@ -119,22 +126,22 @@ export const usePreference = defineStore("preference", (): UsePreferenceState =>
   // =================== 倒计时 =========================
   const interval = ref<number | null>(null);
   const virificationCodeCountDown = () => {
-      if (interval.value) return;
-      if (preference.value.app.virificationCodeTime === 0) preference.value!.app.virificationCodeTime = Date.now();
-      preferenceStorage.save(preference.value!);
+    if (interval.value) return;
+    if (preference.value.app.virificationCodeTime === 0) preference.value!.app.virificationCodeTime = Date.now();
+    preferenceStorage.save(preference.value!);
 
-      interval.value = setInterval(() => {
-        const seconds = 60 - (Date.now() - preference.value!.app.virificationCodeTime) / 1000;
-        preference.value!.app.virificationSeconds = Number(seconds.toFixed(0));
-        if (preference.value!.app.virificationSeconds <= 0 && interval.value) {
-          clearInterval(interval.value);
-          interval.value = null;
-          preference.value!.app.virificationCodeTime = 0;
-          preference.value!.app.virificationSeconds = 0;
-        }
-        preferenceStorage.save(preference.value!);
-      }, 1000);
-    };
+    interval.value = setInterval(() => {
+      const seconds = 60 - (Date.now() - preference.value!.app.virificationCodeTime) / 1000;
+      preference.value!.app.virificationSeconds = Number(seconds.toFixed(0));
+      if (preference.value!.app.virificationSeconds <= 0 && interval.value) {
+        clearInterval(interval.value);
+        interval.value = null;
+        preference.value!.app.virificationCodeTime = 0;
+        preference.value!.app.virificationSeconds = 0;
+      }
+      preferenceStorage.save(preference.value!);
+    }, 1000);
+  };
 
   return {
     preference,
@@ -152,6 +159,7 @@ export const usePreference = defineStore("preference", (): UsePreferenceState =>
     resetPreference,
     initPreference,
     savePreference,
+    reset,
     clear,
   };
 });

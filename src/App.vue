@@ -1,9 +1,11 @@
 <template>
-  <n-config-provider :theme="preferenceStore.theme" :theme-overrides="preferenceStore.themeOverrides">
+  <n-config-provider :theme="preferenceStore.theme" :theme-overrides="preferenceStore.themeOverrides" :component-options="componentOptions">
     <n-global-style />
     <n-message-provider>
       <n-notification-provider>
-        <RouterView />
+        <n-modal-provider>
+          <RouterView />
+        </n-modal-provider>
       </n-notification-provider>
     </n-message-provider>
   </n-config-provider>
@@ -12,6 +14,7 @@
 <script setup lang="ts">
 import { RouterView } from "vue-router";
 import { usePreference } from "@/store/modules/usePreference.ts";
+import { setComponentOptions } from "@/theme/index.ts";
 
 defineOptions({
   name: "App"
@@ -19,6 +22,8 @@ defineOptions({
 
 const preferenceStore = usePreference();
 preferenceStore.initPreference();
+
+const componentOptions = setComponentOptions("small");
 </script>
 
 <style scoped lang="scss">

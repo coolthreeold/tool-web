@@ -20,7 +20,7 @@
               :collapsed="true"
               :icon-size="16"
               :collapsed-icon-size="16"
-              :options="iconMenus"
+              :options="singleMenus"
               :collapsed-width="60"
               :inverted="siderBar.isDark"
               key-field="key"
@@ -32,13 +32,15 @@
             <Logo v-show="showMenuListLogo" :show-icon="showLogo" :size="32" font-size="24px" />
 
             <n-menu
-              :options="menuList"
+              ref="menuRef"
+              :value="siderMenuTreeSelectedKeys"
+              :options="menuStore.siderMenuTree"
               :icon-size="16"
               :inverted="siderBar.isDark"
               :collapsed="collapsed"
               :collapsed-icon-size="16"
               :collapsed-width="60"
-              :render-label="renderLabel"
+              accordion
               key-field="key"
             />
           </div>
@@ -68,27 +70,47 @@
 import { ref, computed, watch } from "vue";
 import { Logo } from "@/components/index.ts";
 import { SiderBarMode, LayoutMode } from "@/preference/index.ts";
-import { type MenuOption } from "naive-ui";
-import { useMenu } from "@/hooks/useMenu.ts";
 import { CaretBackCircleSharp, CaretForwardCircle, Exit } from "@vicons/ionicons5";
-import { usePreferenceFunction } from "@/hooks/usePreferenceFunction";
+import { useMenu, usePreference, type SiderMenuTreeNode } from "@/store/modules/index.ts";
+import { type MenuOption } from "naive-ui";
+import { useSystem } from "@/hooks/useSystem.ts";
 
 defineOptions({
   name: "MenuContainer",
 });
 
-const {
-  iconMenus,
-  menus,
-  siderBar,
-  preference,
-  renderLabel,
-} = useMenu();
-const { menuCollapse, exit } = usePreferenceFunction();
+const menuStore = useMenu();
+const preferenceStore = usePreference();
+const { exit } = useSystem();
+
+const singleMenus = computed(() => {
+  return menuStore.siderMenuTree.map(route => {
+    return {
+      ...route,
+      children: undefined,
+    };
+  });
+});
+
+const doubleMenuTree = ref<SiderMenuTreeNode[]>();
+
+const siderMenuTreeSelectedKeys = computed(() => {
+  return menuStore.siderMenuTreeSelectedKeys;
+});
+
+const siderBar = computed(() => {
+  return preferenceStore.preference.siderBar;
+});
 
 const showLogo = computed(() => {
-  return preference.value.app.layout === LayoutMode.vertical;
+  return preferenceStore.preference.app.layout === LayoutMode.vertical;
 });
+
+/**
+ * @description 遍历树返回某个字段的数组
+ * @param { array } tree 树结构
+ * @returns 遍历树返回某个字段的数组
+ */
 
 // 双列时显示 icon
 const showIconMenu = computed((): boolean => {
@@ -102,15 +124,15 @@ const showMenuList = computed(() => {
     return menuList.value.length > 0;
   }
 
-  return menus.value;
+  return doubleMenuTree.value;
 });
 
 const collapsed = computed(() => {
-  return preference.value.siderBar.collapsed;
+  return preferenceStore.preference.siderBar.collapsed;
 });
 
 const showMenuListLogo = computed(() => {
-  return !collapsed.value && preference.value.app.layout !== LayoutMode.sider;
+  return !collapsed.value && preferenceStore.preference.app.layout !== LayoutMode.sider;
 });
 
 // 动态设置 sider 宽度
@@ -137,12 +159,12 @@ const collapsedWidth = computed(() => {
 
 const menuList = ref<MenuOption[]>([]);
 
-const handleIconMenuChange = (key: string) => {
+const handleIconMenuChange = (key: number) => {
   if (!showIconMenu.value) return;
 
-  const find = menus.value.find((item) => item.key === key);
+  const find = menuStore.siderMenuTree.find((item) => item.id === key);
   if (find?.children) {
-    menuList.value = find.children || [];
+    menuList.value = find.children as unknown as MenuOption[] || [];
   } else {
     menuList.value = [];
   }
@@ -152,11 +174,15 @@ watch(() => showIconMenu.value, (value: boolean) => {
   if (value) {
     menuList.value = [];
   } else {
-    menuList.value = menus.value;
+    menuList.value = menuStore.siderMenuTree;
   }
 }, { immediate: true });
 
-const handleCollapse = () => menuCollapse();
+watch(() => menuStore.siderMenuTree, () => {
+  if (!showIconMenu.value) doubleMenuTree.value = menuStore.siderMenuTree;
+}, { immediate: true, deep: true });
+
+const handleCollapse = () => preferenceStore.updateSiderBar({ collapsed: !preferenceStore.preference.siderBar.collapsed });
 const handleExit = () => exit();
 </script>
 

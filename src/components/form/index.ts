@@ -1,4 +1,20 @@
-import type { InputProps, SelectProps, CheckboxGroupProps, RadioGroupProps, ColorPickerProps, DatePickerProps, InputNumberProps, SwitchProps, RateProps, TimePickerProps, TreeSelectProps, MentionProps, DynamicTagsProps, FormItemRule } from "naive-ui";
+import type {
+  InputProps,
+  SelectProps,
+  CheckboxGroupProps,
+  RadioGroupProps,
+  ColorPickerProps,
+  DatePickerProps,
+  InputNumberProps,
+  SwitchProps,
+  RateProps,
+  TimePickerProps,
+  TreeSelectProps,
+  MentionProps,
+  DynamicTagsProps,
+  FormItemRule,
+  MentionOption,
+} from "naive-ui";
 
 export const CustomFormColumnType = {
   Input: "input",
@@ -30,7 +46,7 @@ type RawColumnPropsMap = {
   [CustomFormColumnType.DatePicker]: DatePickerProps;
   [CustomFormColumnType.Number]: InputNumberProps;
   [CustomFormColumnType.DynamicTags]: DynamicTagsProps;
-  [CustomFormColumnType.Mention]: MentionProps;
+  [CustomFormColumnType.Mention]: MentionProps & { options: MentionOption[] };
   [CustomFormColumnType.Rate]: RateProps;
   [CustomFormColumnType.Switch]: SwitchProps;
   [CustomFormColumnType.TimePicker]: TimePickerProps;

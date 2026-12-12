@@ -8,6 +8,7 @@ export {
   LayoutMode,
   SiderBarMode,
   type LayoutModeType,
+  type PreferenceSiderBar,
 } from "./types.ts";
 
 export type { Preference, ThemeModeType } from "./types.ts";

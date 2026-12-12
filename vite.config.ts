@@ -4,6 +4,8 @@ import AutoImport from "unplugin-auto-import/vite";
 import Components from "unplugin-vue-components/vite";
 import svgLoader from "vite-svg-loader";
 import VitePluginVueDevTools from "vite-plugin-vue-devtools";
+import Icons from "unplugin-icons/vite";
+import IconsResolver from "unplugin-icons/resolver";
 import { NaiveUiResolver } from "unplugin-vue-components/resolvers";
 import { ViteImageOptimizer } from "vite-plugin-image-optimizer";
 import { analyzer } from "vite-bundle-analyzer";
@@ -38,8 +40,15 @@ export default ({ mode }: ConfigEnv) => {
         ]
       }),
       Components({
-        resolvers: [NaiveUiResolver()]
+        resolvers: [
+          NaiveUiResolver(),
+          IconsResolver({
+            prefix: "i",
+            enabledCollections: ["icon"],
+          }),
+        ]
       }),
+      Icons({ compiler: "vue3" }),
       ...(isAnalyze ? [analyzer({ analyzerMode: "server", openAnalyzer: true })] : []),
       ViteImageOptimizer({
         logStats: true, // 看打包日志，哪些图被优化、压缩比例

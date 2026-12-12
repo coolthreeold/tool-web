@@ -3,23 +3,22 @@
 -->
 <template>
   <n-menu
-    :options="menus"
+    :options="menuStore.siderMenuTree"
     mode="horizontal"
     :icon-size="16"
     :responsive="true"
-    :render-label="renderLabel"
     key-field="key"
   />
 </template>
 
 <script setup lang="ts">
-import { useMenu } from "@/hooks/useMenu.ts";
+import { useMenu } from "@/store/modules/index.ts";
 
 defineOptions({
   name: "HorizationMenu",
 });
 
-const { menus, renderLabel } = useMenu();
+const menuStore = useMenu();
 </script>
 
 <style scoped lang="scss">

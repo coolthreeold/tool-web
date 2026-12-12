@@ -6,16 +6,10 @@ import type {
   AxiosRequestConfig,
   InternalAxiosRequestConfig,
 } from "axios";
+import { useAuth } from "@/store/modules/useAuth.ts";
 import { message } from "./Message.ts";
 
-export interface RequestResult<T> {
-  code: number;
-  message: string;
-  data: T;
-}
-
-export type RequestPromise<T> = Promise<RequestResult<T>>;
-export type RequestCommon = <T = Record<string, unknown>, P = Record<string, unknown>>(url: string, data?: P, config?: AxiosRequestConfig) => RequestPromise<T>;
+export type RequestCommon = <T = Record<string, unknown>, P = Record<string, unknown>>(url: string, data?: P, config?: AxiosRequestConfig) => PROMISE_RESULT_TYPE<T>;
 export class HttpRequest {
   private readonly tokenKey: string;
   // private message: MessageApi;
@@ -35,9 +29,9 @@ export class HttpRequest {
   // 请求拦截
   requust() {
     this.instance.interceptors.request.use((config: InternalAxiosRequestConfig) => {
-      const token = localStorage.getItem(this.tokenKey);
-      if (token) {
-        config.headers!["Authorization"] = "Bearer " + token;
+      const authStore = useAuth();
+      if (authStore.token) {
+        config.headers!["Authorization"] = "Bearer " + authStore.token;
       }
 
       return config;
@@ -53,8 +47,10 @@ export class HttpRequest {
 
       return response.data;
     }, (error: AxiosError) => {
+      console.log(error);
+
       if (axios.isCancel(error)) return Promise.reject(error);
-      const { code, response } = error;
+      const { code, response, status } = error;
       if (!response) {
         if (code === "ERR_NETWORK") {
           error.message = "网络异常，请检查网络连接后重试";
@@ -65,7 +61,6 @@ export class HttpRequest {
         return Promise.reject(error);
       }
 
-      const { status } = response;
       switch (status) {
         case 401:
           localStorage.removeItem(this.tokenKey);
@@ -83,6 +78,7 @@ export class HttpRequest {
           error.message = "服务异常，请稍后重试";
           break;
         default:
+          error.message = (response.data as RESULT<unknown>).msg || "请求失败";
           break;
       }
 

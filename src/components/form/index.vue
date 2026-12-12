@@ -5,7 +5,12 @@
       <!-- 支持动态显隐 -->
       <n-form-item v-if="getShow(column)" :label="column.label" :path="column.path" :rules="column.rules">
         <slot :name="column.path ?? 'default'" :column="column">
-          <component :is="componentMap[column.inputType]" v-model:value="props.modelValue[column.path] as any" v-bind="column.props ?? {}" @update:value="(val: unknown) => updateModelValue(column, val)" />
+          <component
+            :is="componentMap[column.inputType]"
+            v-model:value="props.modelValue[column.path] as any"
+            v-bind="column.props ?? {}"
+            @update:value="(val: unknown) => updateModelValue(column, val)"
+          />
         </slot>
       </n-form-item>
     </template>
@@ -14,7 +19,24 @@
 
 <script setup lang="ts">
 import { ref } from "vue";
-import { NForm, NFormItem, NRate, NInput, NSelect, NSwitch, NMention, NDatePicker, NRadioGroup, NTimePicker, NTreeSelect, NColorPicker, NInputNumber, NDynamicTags, NCheckboxGroup, type FormInst } from "naive-ui";
+import {
+  NForm,
+  NFormItem,
+  NRate,
+  NInput,
+  NSelect,
+  NSwitch,
+  NMention,
+  NDatePicker,
+  NRadioGroup,
+  NTimePicker,
+  NTreeSelect,
+  NColorPicker,
+  NInputNumber,
+  NDynamicTags,
+  NCheckboxGroup,
+  type FormInst,
+} from "naive-ui";
 import { type CustomFormProps, type CustomFormColumn, CustomFormColumnType } from "./index.ts";
 import { debounce } from "lodash";
 
@@ -69,4 +91,9 @@ defineExpose({
 });
 </script>
 
-<style scoped lang="scss"></style>
+<style scoped lang="scss">
+.n-input,
+.n-input-number {
+  width: 100%;
+}
+</style>

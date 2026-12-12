@@ -1,9 +1,8 @@
-import type { RequestPromise } from "@/utils/HttpRequest.ts";
-import type { UserInfo } from "@/types/global.ts";
-
 export interface LoginResult {
-  token: string;
-  userinfo: UserInfo;
+  accessToken: string;
+  user: USER_INFO;
+  permissions: string[];
+  isSuperAdmin: boolean;
 };
 
 export interface LoginParams {
@@ -11,4 +10,4 @@ export interface LoginParams {
   password: string;
 };
 
-export type Login = (params: LoginParams) => RequestPromise<LoginResult>;
+export type Login = (params: LoginParams) => PROMISE_RESULT_TYPE<LoginResult>;

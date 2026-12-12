@@ -32,6 +32,8 @@ export type SiderBarModeType = keyof typeof SiderBarMode;
 export interface PreferenceApp {
   // 版本号
   version: string;
+  // 令牌
+  token: string;
   // 布局类型
   layout: LayoutModeType;
   // 点击计时时间

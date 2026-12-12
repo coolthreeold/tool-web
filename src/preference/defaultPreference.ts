@@ -8,6 +8,7 @@ export const defaultPreference: Preference = {
     layout: "vertical",
     virificationCodeTime: 0,
     virificationSeconds: 0,
+    token: "",
   },
   // 语言配置
   language: {

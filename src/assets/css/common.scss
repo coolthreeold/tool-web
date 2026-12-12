@@ -1,7 +1,39 @@
-// Copyright (c) 2026 cdt0628@gmail.com
-//
-// This software is released under the MIT License.
-// https://opensource.org/licenses/MIT
+/* 1. 针对 Chrome, Edge, Safari 等 WebKit 内核浏览器 */
+::-webkit-scrollbar {
+  width: 8px;
+  /* 纵向滚动条宽度 */
+  height: 8px;
+  /* 横向滚动条高度 */
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  /* 轨道完全透明，融入背景 */
+}
+
+::-webkit-scrollbar-thumb {
+  /* 核心：半透明中性灰，在白底上呈浅灰，在黑底上呈深灰 */
+  background-color: rgba(135, 135, 135, 0.4);
+  border-radius: 9999px;
+  /* 圆角胶囊样式 */
+
+  /* 技巧：用透明边框配合 background-clip 制造内边距效果，让滚动条看起来更精致 */
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  /* 鼠标悬停时加深透明度 */
+  background-color: rgba(135, 135, 135, 0.7);
+}
+
+/* 2. 针对 Firefox 浏览器 */
+* {
+  scrollbar-width: thin;
+  /* 细滚动条 */
+  scrollbar-color: rgba(135, 135, 135, 0.5) transparent;
+  /* 滑块颜色 轨道颜色 */
+}
 
 /**
  * transition 组件样式 水平滑动
@@ -103,72 +135,8 @@
   transform: translateY(-16px);
 }
 
-:root {
-  // scrollbar-width:unset;
-  // scrollbar-color: light-dark(#3e3a3a, #777) light-dark(#aeacac, #2c2c2c);
-
-  // @media (prefers-color-scheme: light) {
-  //   ::-webkit-scrollbar-track {
-  //     background: #ccc;
-  //   }
-
-  //   ::-webkit-scrollbar-thumb {
-  //     background: #888;
-  //   }
-
-  //   ::-webkit-scrollbar-thumb:hover {
-  //     background: #555;
-  //   }
-  // }
-
-  // @media (prefers-color-scheme: dark) {
-  //   ::-webkit-scrollbar-track {
-  //     background: #2c2c2c;
-  //   }
-
-  //   ::-webkit-scrollbar-thumb {
-  //     background: #777;
-  //   }
-
-  //   ::-webkit-scrollbar-thumb:hover {
-  //     background: #aaa;
-  //   }
-  // }
-}
-
-/* 1. 针对 Chrome, Edge, Safari 等 WebKit 内核浏览器 */
-::-webkit-scrollbar {
-  width: 8px;
-  /* 纵向滚动条宽度 */
-  height: 8px;
-  /* 横向滚动条高度 */
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-  /* 轨道完全透明，融入背景 */
-}
-
-::-webkit-scrollbar-thumb {
-  /* 核心：半透明中性灰，在白底上呈浅灰，在黑底上呈深灰 */
-  background-color: rgba(135, 135, 135, 0.4);
-  border-radius: 9999px;
-  /* 圆角胶囊样式 */
-
-  /* 技巧：用透明边框配合 background-clip 制造内边距效果，让滚动条看起来更精致 */
-  border: 2px solid transparent;
-  background-clip: content-box;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  /* 鼠标悬停时加深透明度 */
-  background-color: rgba(135, 135, 135, 0.7);
-}
-
-/* 2. 针对 Firefox 浏览器 */
-* {
-  scrollbar-width: thin;
-  /* 细滚动条 */
-  scrollbar-color: rgba(135, 135, 135, 0.5) transparent;
-  /* 滑块颜色 轨道颜色 */
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }

@@ -35,7 +35,7 @@ import { usePreference } from "@/store/modules/usePreference.ts";
 import { LayoutMode } from "@/preference/index.ts";
 
 defineOptions({
-  name: "LayoutContainer",
+  name: "Layout",
 });
 
 const preferenceStore = usePreference();
@@ -99,13 +99,12 @@ const preferenceSettingVisible = ref(false);
 
   .innter-layout {
     :deep(.n-layout-scroll-container) {
-      flex-wrap: wrap !important;
+      flex-wrap: nowrap !important;
     }
 
     .n-layout-content {
       padding: 15px 0;
-      // width: calc(100% - 30px);
-      height: calc(100vh - 120px);
+      height: calc(100vh - 90px);
       overflow-y: auto;
 
       .innter-layout-content {

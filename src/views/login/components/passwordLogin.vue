@@ -10,11 +10,11 @@
 </template>
 
 <script setup lang="ts">
-import { h, ref } from "vue";
+import { ref } from "vue";
 import { CustomForm } from "@/components/index.ts";
 import { CustomFormColumnType, type CustomFormColumn } from "@/components/index.ts";
 import { useAuth } from "@/store/modules/useAuth.ts";
-import { type FormValidationError, NButton, useMessage, useNotification } from "naive-ui";
+import { type FormValidationError, NButton, useMessage } from "naive-ui";
 import { login, type LoginParams } from "@/api/login/index.ts";
 import { useRouter } from "vue-router";
 
@@ -24,7 +24,7 @@ defineOptions({
 
 const formState = ref<LoginParams>({
   username: "admin",
-  password: "admin123"
+  password: "admin"
 });
 
 const columns = ref<CustomFormColumn[]>([
@@ -78,42 +78,20 @@ const customFormRef = ref();
 const message = useMessage();
 const authStore = useAuth();
 const router = useRouter();
-const notification = useNotification();
+
 const handleLogin = () => {
   customFormRef.value?.validate((error: Array<FormValidationError>) => {
     if (!error) {
       const { username, password } = formState.value;
-      login({
-        username,
-        password,
-      }).then(res => {
+      login({ username, password }).then(res => {
         if (res.code === 200) {
           message.success("登录成功!");
-          authStore.updateToken(res.data.token);
-          authStore.updateUserinfo(res.data.userinfo);
+          authStore.updateToken(res.data.accessToken);
+          authStore.updateUserinfo(res.data.user);
+          authStore.updatePermissions(res.data.permissions);
+          authStore.updateIsSuperAdmin(res.data.isSuperAdmin);
           router.push("/");
         }
-      }).catch(() => {
-        const n = notification.create({
-          title: "登陆失败",
-          content: "是否直接进入首页，后续鉴权开发后将关闭此功能",
-          action: () => {
-            return h(NButton, {
-              text: true,
-              type: "primary",
-              onClick: () => {
-                router.push("/");
-                n.destroy();
-              }
-            },
-            {
-              default: () => {
-                return "跳转";
-              }
-            });
-          },
-          onClose: () => false,
-        });
       });
     }
   });

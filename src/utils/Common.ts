@@ -7,10 +7,18 @@ export const getPreferenceStorageKey = () => {
   const oldVersion = JSON.parse(localStorage.getItem(import.meta.env.VITE_STORAGE_OLD_KEY) || "null");
 
   return {
-    oldKey: `${import.meta.env.VITE_STORAGE_KEY}_${oldVersion}`,
-    key: `${import.meta.env.VITE_STORAGE_KEY}_${__VITE_VERSION__}`,
+    oldKey: getStorageKey(oldVersion),
+    key: getStorageKey(__VITE_VERSION__),
     versionKey: import.meta.env.VITE_STORAGE_OLD_KEY,
   };
+};
+
+/**
+ * @description 获取认证的 storage 键
+ * @returns 认证的 storage 键
+ */
+export const getStorageKey = (key: string) => {
+  return `${import.meta.env.VITE_STORAGE_KEY}_${key}`;
 };
 
 /**
@@ -75,5 +83,48 @@ export const deepClone = <T>(obj: T, cache = new WeakMap<object, unknown>()): T 
     default:
       // Symbol、Promise、WeakMap、TypedArray、DOM 等无法安全复制，返回原引用
       return obj;
+  }
+};
+
+/**
+ * @description 遍历树返回某个字段的数组
+ * @param { array } tree 树结构
+ * @returns 遍历树返回某个字段的数组
+ */
+export const traverseTree = <T, L = string>(tree: T, resultField: string = "id"): L[] => {
+  if (!Array.isArray(tree)) return [];
+
+  const result: L[] = [];
+  tree.forEach(node => {
+    if (node.children && node.children.length) {
+      const values = traverseTree<T, L>(node.children, resultField);
+      result.push(...values);
+    }
+
+    result.push(node[resultField]);
+  });
+
+  return result;
+};
+
+export const isValue = (value: unknown) => {
+  return value !== undefined && value !== null && value !== "";
+};
+
+interface GetTreeNodeNodeType<T> {
+  id: number;
+  children?: T[];
+};
+
+export const getTreeNode = <T extends GetTreeNodeNodeType<T>>(tree: GetTreeNodeNodeType<T>[], id: number): GetTreeNodeNodeType<T> | undefined => {
+  for (const node of tree) {
+    if (node.id === id) {
+      return node;
+    }
+
+    if (node.children && node.children.length) {
+      const _node = getTreeNode(node.children, id);
+      if (_node) return _node;
+    }
   }
 };

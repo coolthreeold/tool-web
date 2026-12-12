@@ -36,14 +36,12 @@ import HorizaitonMenu from "./horizationMenu.vue";
 import { Menu, SettingsOutline } from "@vicons/ionicons5";
 import { LayoutMode } from "@/preference/index.ts";
 import { usePreference } from "@/store/modules/usePreference.ts";
-import { usePreferenceFunction } from "@/hooks/usePreferenceFunction.ts";
 
 defineOptions({
   name: "HeaderContainer",
 });
 
 const emit = defineEmits(["setting"]);
-const { menuVisible } = usePreferenceFunction();
 const preferenceStore = usePreference();
 const { preference } = toRefs(preferenceStore);
 
@@ -61,7 +59,7 @@ const showMenu = computed(() => {
   return preference.value.app.layout === LayoutMode.horizontal;
 });
 
-const handleExpand = () => menuVisible();
+const handleExpand = () => preferenceStore.updateSiderBar({ show: !preferenceStore.preference.siderBar.show });
 </script>
 
 <style scoped lang="scss">
