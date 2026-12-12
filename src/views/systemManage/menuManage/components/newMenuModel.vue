@@ -164,7 +164,7 @@ const rules = ref({
   name: {
     message: "请输入组件名称",
     trigger: ["blur", "input"],
-    validator: (role: FormItemRule, value: string) => {
+    validator: (_: FormItemRule, value: string) => {
       if (RegExp(/[^A-Za-z]/g).test(value)) {
         return new Error("组件名称只能包含字母");
       }

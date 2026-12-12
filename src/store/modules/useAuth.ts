@@ -72,11 +72,11 @@ export const useAuth = defineStore("auth", (): AuthStore => {
     clear,
   };
 },
-// {
-//   persist: {
-//     key: AUTH_KEY,
-//     storage: localStorage,
-//     pick: ["token"],
-//   }
-// }
+{
+  persist: {
+    key: AUTH_KEY,
+    storage: localStorage,
+    pick: ["token"],
+  }
+}
 );
