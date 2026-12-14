@@ -15,19 +15,12 @@
           <n-button type="primary" @click="handleEditMenu">编辑菜单</n-button>
         </n-flex>
 
-        <Descriptions
-          :data="currentNode"
-          :columns="columns"
-          cols="4 s:2 m:3"
-          responsive="screen"
-        />
-
+        <Descriptions :data="currentNode" :columns="columns" cols="4 s:2 m:3" responsive="screen" />
       </div>
-      <div v-else style="display: flex;height: 100%;">
-        <n-empty description="暂未选择操作菜单节点" size="huge" style="margin: auto;" />
+      <div v-else style="display: flex; height: 100%">
+        <n-empty description="暂未选择操作菜单节点" size="huge" style="margin: auto" />
       </div>
     </template>
-
   </n-split>
 </template>
 
@@ -39,45 +32,45 @@ import { Descriptions, type DescriptionColumn, DescriptionColumnType } from "@/c
 import { useMenu } from "@/store/modules/useMenu.ts";
 
 defineOptions({
-  name: "MenuManage",
+  name: "MenuManage"
 });
 
 const size = ref("320px");
 const menuStore = useMenu();
 const currentNode = computed(() => {
-  return menuStore.currentNode as MENU_ITEM || {};
+  return (menuStore.currentNode as MENU_ITEM) || {};
 });
 
 const columns = ref<DescriptionColumn[]>([
   {
     label: "菜单名称",
-    path: "title",
+    path: "title"
   },
   {
     label: "组件名称",
-    path: "name",
+    path: "name"
   },
   {
     label: "菜单编码",
-    path: "code",
+    path: "code"
   },
   {
     label: "菜单路径",
-    path: "path",
+    path: "path"
   },
   {
     label: "图标",
     path: "icon",
-    type: DescriptionColumnType.ICON,
+    type: DescriptionColumnType.ICON
   },
   {
     label: "组件路径",
-    path: "component",
+    path: "component"
   },
   {
     label: "排序",
-    path: "sort",
-  },
+    path: "sort"
+  }
 ]);
 
 const newMenuModelVisble = ref(false);
@@ -90,10 +83,10 @@ const handleOperation = () => {
 const handleEditMenu = () => {
   isEdit.value = true;
   newMenuModelVisble.value = true;
-}
+};
 
 const handleOnDragEnd = (e: Event) => {
-  const target = e.target as EventTarget & { x: number }
+  const target = e.target as EventTarget & { x: number };
   if (target) {
     size.value = target.x + "px";
   }

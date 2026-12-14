@@ -31,11 +31,12 @@ import MenuContainer from "./components/menuContainer.vue";
 import HeaderContainer from "./components/headerContainer.vue";
 import FooterContainer from "./components/footerContainer.vue";
 import PreferenceSetting from "./components/preferenceSetting.vue";
+// import { NThemeEditor } from "naive-ui";
 import { usePreference } from "@/store/modules/usePreference.ts";
 import { LayoutMode } from "@/preference/index.ts";
 
 defineOptions({
-  name: "Layout",
+  name: "Layout"
 });
 
 const preferenceStore = usePreference();
@@ -56,30 +57,30 @@ const dynamicLayout = computed(() => {
       outerHeader: HeaderContainer,
       outerMenu: null,
       innerMenu: null,
-      innerHeader: null,
-    }
+      innerHeader: null
+    };
   } else if (preference.value.app.layout === LayoutMode.sider) {
     return {
       outerHeader: HeaderContainer,
       outerMenu: null,
       innerMenu: MenuContainer,
-      innerHeader: null,
+      innerHeader: null
     };
   } else if (preference.value.app.layout === LayoutMode.mixture) {
     return {
       outerHeader: null,
       outerMenu: MenuContainer,
       innerMenu: null,
-      innerHeader: HeaderContainer,
-    }
+      innerHeader: HeaderContainer
+    };
   }
 
   return {
     outerHeader: null,
     outerMenu: MenuContainer,
     innerMenu: null,
-    innerHeader: HeaderContainer,
-  }
+    innerHeader: HeaderContainer
+  };
 });
 
 // const dynamicInnerStyle = computed(() => {

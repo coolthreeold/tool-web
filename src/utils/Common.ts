@@ -9,7 +9,7 @@ export const getPreferenceStorageKey = () => {
   return {
     oldKey: getStorageKey(oldVersion),
     key: getStorageKey(__VITE_VERSION__),
-    versionKey: import.meta.env.VITE_STORAGE_OLD_KEY,
+    versionKey: import.meta.env.VITE_STORAGE_OLD_KEY
   };
 };
 
@@ -95,7 +95,7 @@ export const traverseTree = <T, L = string>(tree: T, resultField: string = "id")
   if (!Array.isArray(tree)) return [];
 
   const result: L[] = [];
-  tree.forEach(node => {
+  tree.forEach((node) => {
     if (node.children && node.children.length) {
       const values = traverseTree<T, L>(node.children, resultField);
       result.push(...values);
@@ -114,7 +114,7 @@ export const isValue = (value: unknown) => {
 interface GetTreeNodeNodeType<T> {
   id: number;
   children?: T[];
-};
+}
 
 export const getTreeNode = <T extends GetTreeNodeNodeType<T>>(tree: GetTreeNodeNodeType<T>[], id: number): GetTreeNodeNodeType<T> | undefined => {
   for (const node of tree) {

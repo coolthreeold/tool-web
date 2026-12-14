@@ -83,7 +83,7 @@ const handleLogin = () => {
   customFormRef.value?.validate((error: Array<FormValidationError>) => {
     if (!error) {
       const { username, password } = formState.value;
-      login({ username, password }).then(res => {
+      login({ username, password }).then((res) => {
         if (res.code === 200) {
           message.success("登录成功!");
           authStore.updateToken(res.data.accessToken);

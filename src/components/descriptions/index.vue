@@ -3,16 +3,12 @@
 -->
 <template>
   <n-grid :cols="props.cols" :style="{ 'border-color': themVars.textColorDisabled }" class="descriptions">
-    <n-grid-item
-      v-for="(column, index) in props.columns"
-      :key="index"
-      class="descriptions-item"
-    >
+    <n-grid-item v-for="(column, index) in props.columns" :key="index" class="descriptions-item">
       <div
         :style="{
           width: props.labelWidth,
           background: themVars.dividerColor,
-          'border-color': themVars.textColorDisabled,
+          'border-color': themVars.textColorDisabled
         }"
         class="descriptions-item__label"
       >
@@ -36,13 +32,13 @@ import { renderIcon } from "@/utils/Dynamic.ts";
 import { isValue } from "@/utils/Common.ts";
 
 defineOptions({
-  name: "Descriptions",
+  name: "Descriptions"
 });
 
 const themVars = useThemeVars();
 
 const props = withDefaults(defineProps<DescriptionsProps>(), {
-  labelWidth: "120px",
+  labelWidth: "120px"
 });
 
 const getValue = (column: DescriptionColumn) => {

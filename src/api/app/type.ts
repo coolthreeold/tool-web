@@ -16,4 +16,4 @@ export type MenuCreateType = (params: MenuCreateParams) => PROMISE_RESULT_TYPE<M
 export type DragbleMenuType = Pick<MenuCreateParams, "id" | "sort">;
 export interface DragbleMenuParams {
   menus: DragbleMenuType[];
-};
+}

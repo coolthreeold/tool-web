@@ -5,7 +5,7 @@ import { LOGIN_PATH } from "@/router/routes/core.ts";
 
 // 路由守卫
 export const createRouterGuard = (router: Router) => {
-  router.beforeEach(async to => {
+  router.beforeEach(async (to) => {
     if (to.path === LOGIN_PATH) return true;
 
     const authStore = useAuth();
@@ -14,7 +14,7 @@ export const createRouterGuard = (router: Router) => {
     if (!authStore.token) {
       return {
         path: LOGIN_PATH,
-        replace: true,
+        replace: true
       };
     }
 
@@ -28,7 +28,6 @@ export const createRouterGuard = (router: Router) => {
     try {
       await menuStore.getMenus();
       redirectPath = menuStore.addRoute();
-      console.log("-----router------", router.getRoutes(), router);
     } catch {
       authStore.updateChecked(false);
       authStore.clear();
@@ -37,9 +36,7 @@ export const createRouterGuard = (router: Router) => {
 
     return {
       ...router.resolve(redirectPath as string),
-      replace: true,
+      replace: true
     };
   });
 };
-
-

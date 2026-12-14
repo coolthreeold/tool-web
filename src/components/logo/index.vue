@@ -38,12 +38,12 @@ const props = withDefaults(defineProps<Props>(), {
   title: import.meta.env.VITE_APP_TITLE,
   fontSize: "32px",
   showIcon: true,
-  showTitle: true,
+  showTitle: true
 });
 
 const wrapperStyle = computed(() => {
   return {
-    "--base-size": `${props.size}px`,
+    "--base-size": `${props.size}px`
   };
 });
 
@@ -82,7 +82,7 @@ const showLogo = computed(() => preference.preference.logo.show);
     line-height: normal;
     padding-top: 4px;
     color: var(--n-text-color);
-    animation: all .5s ease-in-out;
+    animation: all 0.5s ease-in-out;
     white-space: nowrap;
     text-overflow: ellipsis;
   }

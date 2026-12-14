@@ -31,7 +31,7 @@ export const ThemeModuleMaps = {
   // 极光青
   "light-cyan": "light-cyan",
   // 暮光紫
-  "light-twilight-purple": "light-twilight-purple",
+  "light-twilight-purple": "light-twilight-purple"
 } as const;
 
 export type ThemeModuleMapKey = keyof typeof ThemeModuleMaps;
@@ -41,4 +41,4 @@ export interface ThemeModule {
   key: ThemeModuleMapKey;
   light: ThemeModuleConfig;
   dark: ThemeModuleConfig;
-};
+}

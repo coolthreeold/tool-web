@@ -1,4 +1,3 @@
-
 <!--
  * @FileDescription: 偏好设置
 -->
@@ -20,7 +19,7 @@ import Appearance from "./components/appearance.vue";
 import { useThemeVars } from "naive-ui";
 
 defineOptions({
-  name: "PreferenceSetting",
+  name: "PreferenceSetting"
 });
 
 interface Props {
@@ -32,7 +31,7 @@ const emit = defineEmits(["update:modelValue"]);
 const thmeVars = useThemeVars();
 const show = computed({
   get: () => props.modelValue,
-  set: (value) => emit("update:modelValue", value),
+  set: (value) => emit("update:modelValue", value)
 });
 </script>
 

@@ -7,13 +7,17 @@
 
     <n-popover v-if="showCollapse" trigger="hover">
       <template #trigger>
-        <span class="icon-button" @click="handleExpand">
+        <span class="icon-button expand-button" @click="handleExpand">
           <n-icon :size="20"><Menu /></n-icon>
         </span>
       </template>
 
       <span>{{ preference.siderBar.show ? "收起菜单" : "展开菜单" }}</span>
     </n-popover>
+
+    <span class="icon-button mobile-menu" @click="handleShowMenu">
+      <n-icon :size="20"><AppsSharp /></n-icon>
+    </span>
 
     <HorizaitonMenu v-if="showMenu" />
 
@@ -33,15 +37,16 @@
 import { computed, toRefs } from "vue";
 import { Logo } from "@/components/index.ts";
 import HorizaitonMenu from "./horizationMenu.vue";
-import { Menu, SettingsOutline } from "@vicons/ionicons5";
+import { Menu, SettingsOutline, AppsSharp } from "@vicons/ionicons5";
 import { LayoutMode } from "@/preference/index.ts";
-import { usePreference } from "@/store/modules/usePreference.ts";
+import { usePreference, useMobileOperation } from "@/store/modules/index.ts";
 
 defineOptions({
-  name: "HeaderContainer",
+  name: "HeaderContainer"
 });
 
 const emit = defineEmits(["setting"]);
+const mobileStore = useMobileOperation();
 const preferenceStore = usePreference();
 const { preference } = toRefs(preferenceStore);
 
@@ -60,6 +65,10 @@ const showMenu = computed(() => {
 });
 
 const handleExpand = () => preferenceStore.updateSiderBar({ show: !preferenceStore.preference.siderBar.show });
+
+const handleShowMenu = () => {
+  mobileStore.updateShowMenu();
+};
 </script>
 
 <style scoped lang="scss">
@@ -103,6 +112,10 @@ const handleExpand = () => preferenceStore.updateSiderBar({ show: !preferenceSto
     }
   }
 
+  .mobile-menu {
+    display: none;
+  }
+
   .circle ~ .circle {
     margin-left: 0;
   }
@@ -110,5 +123,17 @@ const handleExpand = () => preferenceStore.updateSiderBar({ show: !preferenceSto
 
 :deep(.n-menu .n-menu-item-content-header) {
   padding-top: 3px !important;
+}
+
+@media screen and (max-width: 780px) {
+  .header-container {
+    .expand-button {
+      display: none;
+    }
+
+    .mobile-menu {
+      display: block;
+    }
+  }
 }
 </style>

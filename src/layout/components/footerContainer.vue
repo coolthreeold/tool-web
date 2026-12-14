@@ -14,13 +14,13 @@ import { computed } from "vue";
 import { usePreference } from "@/store/modules/usePreference.ts";
 
 defineOptions({
-  name: "FooterContainer",
+  name: "FooterContainer"
 });
 
 const preferenceStore = usePreference();
 const aStyle = computed(() => {
   return {
-    color: preferenceStore.themeOverrides?.common?.primaryColor,
+    color: preferenceStore.themeOverrides?.common?.primaryColor
   };
 });
 </script>

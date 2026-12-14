@@ -8,7 +8,7 @@ export const useSystem = () => {
   const preferenceStore = usePreference();
 
   const exit = () => {
-    menuStore.menuTree.forEach(item => {
+    menuStore.menuTree.forEach((item) => {
       router.removeRoute(item.name);
     });
     router.push("/login");

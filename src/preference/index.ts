@@ -3,12 +3,6 @@ export * from "./preference.ts";
 export * from "./storage.ts";
 export * from "./defaultPreference.ts";
 
-export {
-  ThemeMode,
-  LayoutMode,
-  SiderBarMode,
-  type LayoutModeType,
-  type PreferenceSiderBar,
-} from "./types.ts";
+export { ThemeMode, LayoutMode, SiderBarMode, type LayoutModeType, type PreferenceSiderBar } from "./types.ts";
 
 export type { Preference, ThemeModeType } from "./types.ts";

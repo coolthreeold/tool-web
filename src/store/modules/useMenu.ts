@@ -11,7 +11,7 @@ export type SiderMenuTreeNode = Pick<MENU_ITEM, "id" | "parentId" | "sort"> & {
   icon: () => VNode;
   key: string;
   children?: SiderMenuTreeNode[];
-}
+};
 
 type UpdateMenusType = (start: number, operation: number, ...item: MENU_ITEM[]) => void;
 
@@ -37,50 +37,54 @@ interface UseMenuResult {
 }
 
 export const menuTreeSort = (menus: MENU_ITEM[]): MENU_ITEM[] => {
-  return menus.map(menu => {
-    if (menu.children) {
-      menu.children = menuTreeSort(menu.children);
-    }
+  return menus
+    .map((menu) => {
+      if (menu.children) {
+        menu.children = menuTreeSort(menu.children);
+      }
 
-    return menu;
-  }).sort((a, b) => a.sort - b.sort);
+      return menu;
+    })
+    .sort((a, b) => a.sort - b.sort);
 };
 
 export const transitions = (menus: MENU_ITEM[]): MENU_ITEM[] => {
   const cloneMenus = cloneDeep(menus);
   const flatMap = new Map<number, MENU_ITEM>();
 
-  cloneMenus.forEach(menu => {
+  cloneMenus.forEach((menu) => {
     flatMap.set(menu.id, menu);
     if (!menu.children) menu.children = [];
 
-    menus.forEach(child => {
+    menus.forEach((child) => {
       if (child.parentId === menu.id) {
         menu.children!.push(child);
       }
     });
   });
 
-  const menuTree = cloneMenus.filter(menu => menu.parentId === 0);
+  const menuTree = cloneMenus.filter((menu) => menu.parentId === 0);
 
   return menuTreeSort(menuTree);
 };
 
 export const transitionSiderMenuTree = (tree: MENU_ITEM[], parentPath: string = ""): SiderMenuTreeNode[] => {
-  return tree.map(route => {
-    const key = parentPath ? `${parentPath}/${route.path}` : `/${route.path}`;
-    const label = () => h(RouterLink, { to: key }, { default: () => route.title });
+  return tree
+    .map((route) => {
+      const key = parentPath ? `${parentPath}/${route.path}` : `/${route.path}`;
+      const label = () => h(RouterLink, { to: key }, { default: () => route.title });
 
-    return {
-      key,
-      label,
-      id: route.id,
-      parentId: route.parentId,
-      sort: route.sort,
-      icon: () => renderIcon(route.icon),
-      children: route.children && route.children.length ? transitionSiderMenuTree(route.children, key) : undefined,
-    };
-  }).sort((a, b) => a.sort - b.sort) as SiderMenuTreeNode[];
+      return {
+        key,
+        label,
+        id: route.id,
+        parentId: route.parentId,
+        sort: route.sort,
+        icon: () => renderIcon(route.icon, { size: 16 }),
+        children: route.children && route.children.length ? transitionSiderMenuTree(route.children, key) : undefined
+      };
+    })
+    .sort((a, b) => a.sort - b.sort) as SiderMenuTreeNode[];
 };
 
 export const useMenu = defineStore("menu", (): UseMenuResult => {
@@ -108,7 +112,7 @@ export const useMenu = defineStore("menu", (): UseMenuResult => {
   };
 
   const addRoute = (): RouteRecordRedirectOption => {
-    treeRoutes.value.forEach(route => {
+    treeRoutes.value.forEach((route) => {
       router.addRoute("Layout", route);
     });
 
@@ -136,19 +140,21 @@ export const useMenu = defineStore("menu", (): UseMenuResult => {
   };
 
   const updateSort = <T extends MENU_ITEM>(values: T[]) => {
-    return values.map((item, index) => {
-      item.sort = index + 1;
+    return values
+      .map((item, index) => {
+        item.sort = index + 1;
 
-      if (item.children && item.children.length) {
-        item.children = updateSort(item.children);
-      }
+        if (item.children && item.children.length) {
+          item.children = updateSort(item.children);
+        }
 
-      return item;
-    }).sort((a, b) => a.sort - b.sort);
+        return item;
+      })
+      .sort((a, b) => a.sort - b.sort);
   };
 
   const clearRoute = () => {
-    treeRoutes.value.forEach(route => {
+    treeRoutes.value.forEach((route) => {
       router.removeRoute(route.name!);
     });
   };
@@ -160,13 +166,13 @@ export const useMenu = defineStore("menu", (): UseMenuResult => {
 
   const updateMenuRoutes: UpdateMenusType = (start, operation, node) => {
     menus.value.splice(start, operation, node);
-    treeRoutes.value.forEach(node => {
+    treeRoutes.value.forEach((node) => {
       router.removeRoute(node.name as string);
     });
 
     update();
 
-    treeRoutes.value.forEach(route => {
+    treeRoutes.value.forEach((route) => {
       router.addRoute("Layout", route);
     });
   };
@@ -209,6 +215,6 @@ export const useMenu = defineStore("menu", (): UseMenuResult => {
     updateMenus,
     clearRoute,
     updateMenuRoutes,
-    clear,
+    clear
   };
 });

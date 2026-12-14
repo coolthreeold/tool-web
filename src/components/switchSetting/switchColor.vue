@@ -6,13 +6,7 @@
     <!-- 颜色列表：默认在图标左侧，从右往左滑入 -->
     <div class="switch-color-wrap">
       <div class="switch-color-list">
-        <div
-          v-for="item in switchList"
-          :key="item.color"
-          :style="{ background: item.color }"
-          class="switch-color-item"
-          @click="handleChange(item)"
-        >
+        <div v-for="item in switchList" :key="item.color" :style="{ background: item.color }" class="switch-color-item" @click="handleChange(item)">
           <n-icon :size="14" :class="{ active: activeKey === item.key }" :color="textColor">
             <Checkmark v-if="activeKey === item.key" />
           </n-icon>
@@ -21,7 +15,7 @@
     </div>
 
     <!-- 调色板触发图标 -->
-    <n-icon :color="color" :size="props.size" style="overflow: hidden;" class="switch-color-icon">
+    <n-icon :color="color" :size="props.size" style="overflow: hidden" class="switch-color-icon">
       <ColorPaletteOutline />
     </n-icon>
   </div>
@@ -50,8 +44,8 @@ interface SwitchItem {
 const props = defineProps({
   size: {
     type: Number,
-    default: 16,
-  },
+    default: 16
+  }
 });
 
 const preference = usePreference();
@@ -94,9 +88,9 @@ const switchList = computed(() => {
       label: "默认",
       name: "",
       key: null,
-      color: primaryColor.value,
+      color: primaryColor.value
     },
-    ...Object.values(themeMaps).map(item => ({ label: item.name, name: item.name, key: item.key, color: item[themeMode.value].color })) as SwitchItem[],
+    ...(Object.values(themeMaps).map((item) => ({ label: item.name, name: item.name, key: item.key, color: item[themeMode.value].color })) as SwitchItem[])
   ];
 });
 

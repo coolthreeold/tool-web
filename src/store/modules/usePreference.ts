@@ -37,7 +37,7 @@ export const usePreference = defineStore("preference", (): UsePreferenceState =>
   });
 
   // 主题模式 light | dark
-  const themeMode = computed((): ThemeModeType  => {
+  const themeMode = computed((): ThemeModeType => {
     if (preference.value.theme.themeFollowSystem) {
       return osTheme.value ?? ThemeMode.light;
     }
@@ -160,6 +160,6 @@ export const usePreference = defineStore("preference", (): UsePreferenceState =>
     initPreference,
     savePreference,
     reset,
-    clear,
+    clear
   };
 });

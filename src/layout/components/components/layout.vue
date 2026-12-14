@@ -3,13 +3,7 @@
 -->
 <template>
   <div class="layout">
-    <div
-      v-for="layout in layoutList"
-      :key="layout.type"
-      :class="{ 'active-item': preferenceStore.preference.app.layout === layout.type }"
-      class="layout-svg"
-      @click="handleLayout(layout.type)"
-    >
+    <div v-for="layout in layoutList" :key="layout.type" :class="{ 'active-item': preferenceStore.preference.app.layout === layout.type }" class="layout-svg" @click="handleLayout(layout.type)">
       <component :is="layout.svg" />
     </div>
   </div>
@@ -29,7 +23,7 @@ import { LayoutMode, SiderBarMode, type LayoutModeType } from "@/preference/inde
 import { usePreference } from "@/store/modules/usePreference.ts";
 
 defineOptions({
-  name: "Layout",
+  name: "Layout"
 });
 
 const preferenceStore = usePreference();
@@ -37,23 +31,23 @@ const layoutList = markRaw([
   {
     name: "垂直",
     type: LayoutMode.vertical,
-    svg: VerticalSvg,
+    svg: VerticalSvg
   },
   {
     name: "水平",
     type: LayoutMode.horizontal,
-    svg: HorizontalSvg,
+    svg: HorizontalSvg
   },
   {
     name: "侧边栏",
     type: LayoutMode.sider,
-    svg: SiderSvg,
+    svg: SiderSvg
   },
   {
     name: "混合",
     type: LayoutMode.mixture,
-    svg: MixtureSvg,
-  },
+    svg: MixtureSvg
+  }
 ]);
 
 const handleLayout = (type: LayoutModeType) => {
@@ -63,7 +57,7 @@ const handleLayout = (type: LayoutModeType) => {
   } else {
     preferenceStore.updateSiderBar({ mode: SiderBarMode.normal });
   }
-}
+};
 </script>
 
 <style scoped lang="scss">

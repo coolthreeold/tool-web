@@ -5,11 +5,7 @@ import { type Preference } from "./types";
 
 /** 递归可选，支持只传差异字段 */
 export type DeepPartial<T> = {
-  [K in keyof T]?: T[K] extends readonly (infer U)[]
-    ? U[]
-    : T[K] extends object
-      ? DeepPartial<T[K]>
-      : T[K];
+  [K in keyof T]?: T[K] extends readonly (infer U)[] ? U[] : T[K] extends object ? DeepPartial<T[K]> : T[K];
 };
 
 export interface MergeOptions {
@@ -72,20 +68,12 @@ function mergeValue(a: unknown, b: unknown, isMissing: (v: unknown) => boolean):
 }
 
 /** 通用入口：返回类型由第一个泛型参数决定 */
-export function deepMerge<T>(
-  obj1: DeepPartial<T>,
-  obj2: DeepPartial<T>,
-  options: MergeOptions = {}
-): T {
+export function deepMerge<T>(obj1: DeepPartial<T>, obj2: DeepPartial<T>, options: MergeOptions = {}): T {
   return mergeValue(obj1, obj2, makeIsMissing(options)) as T;
 }
 
 /** Preference 专用：两个参数都必须是完整 Preference，返回值必然完整 */
-export function mergePreference(
-  obj1: Preference,
-  obj2: Preference,
-  options: MergeOptions = {}
-): Preference {
+export function mergePreference(obj1: Preference, obj2: Preference, options: MergeOptions = {}): Preference {
   return deepMerge<Preference>(obj1, obj2, options);
 }
 

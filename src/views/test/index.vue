@@ -9,10 +9,8 @@
 
 <script setup lang="ts">
 defineOptions({
-  name: "Test",
+  name: "Test"
 });
 </script>
 
-<style scoped lang="scss">
-
-</style>
+<style scoped lang="scss"></style>

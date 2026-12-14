@@ -7,10 +7,8 @@
 
 <script setup lang="ts">
 defineOptions({
-  name: "PageNotFund",
+  name: "PageNotFund"
 });
 </script>
 
-<style scoped lang="scss">
-
-</style>
+<style scoped lang="scss"></style>

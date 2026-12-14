@@ -2,68 +2,40 @@
  * @FileDescription: 菜单组件
 -->
 <template>
-    <n-layout-sider
-      v-if="siderBar.show"
-      :width="dynamicWidth"
-      collapse-mode="width"
-      :collapsed="collapsed"
-      :collapsed-width="collapsedWidth"
-      :inverted="siderBar.isDark"
-      bordered
-    >
+  <n-layout-sider v-if="siderBar.show" :class="{ 'mobile-menu': mobileStore.showMenu }" :width="dynamicWidth" collapse-mode="width" :collapsed="collapsed" :collapsed-width="collapsedWidth" :inverted="siderBar.isDark" bordered>
     <div class="menu-wrap">
-        <div class="menu-wrap-content">
-          <div v-if="showIconMenu" class="menu-wrap-content-icons">
-            <Logo :size="32" :show-title="false" font-size="24px" />
+      <div class="menu-wrap-content">
+        <div v-if="showIconMenu" class="menu-wrap-content-icons">
+          <Logo :size="32" :show-title="false" font-size="24px" />
 
-            <n-menu
-              :collapsed="true"
-              :icon-size="16"
-              :collapsed-icon-size="16"
-              :options="singleMenus"
-              :collapsed-width="60"
-              :inverted="siderBar.isDark"
-              key-field="key"
-              @update:value="handleIconMenuChange"
-            />
-          </div>
-
-          <div v-if="showMenuList" :class="{ 'menu-list-collapsed': collapsed }" class="menu-wrap-content-list">
-            <Logo v-show="showMenuListLogo" :show-icon="showLogo" :size="32" font-size="24px" />
-
-            <n-menu
-              ref="menuRef"
-              :value="siderMenuTreeSelectedKeys"
-              :options="menuStore.siderMenuTree"
-              :icon-size="16"
-              :inverted="siderBar.isDark"
-              :collapsed="collapsed"
-              :collapsed-icon-size="16"
-              :collapsed-width="60"
-              accordion
-              key-field="key"
-            />
-          </div>
+          <n-menu :collapsed="true" :icon-size="16" :collapsed-icon-size="16" :options="singleMenus" :collapsed-width="60" :inverted="siderBar.isDark" key-field="key" @update:value="handleIconMenuChange" />
         </div>
 
-        <div :class="{ 'menu-function-expand': showIconMenu }" class="menu-function">
-          <n-button quaternary circle type="primary" size="large" @click="handleCollapse">
-            <template #icon>
-              <n-icon>
-                <CaretBackCircleSharp v-show="!collapsed" />
-                <CaretForwardCircle v-show="collapsed" />
-              </n-icon>
-            </template>
-          </n-button>
+        <div v-if="showMenuList" :class="{ 'menu-list-collapsed': collapsed }" class="menu-wrap-content-list">
+          <Logo v-show="showMenuListLogo" :show-icon="showLogo" :size="32" font-size="24px" />
 
-          <n-button quaternary circle type="primary" size="large" @click="handleExit">
-            <template #icon>
-              <n-icon><Exit  /></n-icon>
-            </template>
-          </n-button>
+          <n-menu ref="menuRef" :value="siderMenuTreeSelectedKeys" :options="menuStore.siderMenuTree" :icon-size="16" :inverted="siderBar.isDark" :collapsed="collapsed" :collapsed-icon-size="16" :collapsed-width="60" accordion key-field="key" />
         </div>
       </div>
-    </n-layout-sider>
+
+      <div :class="{ 'menu-function-expand': showIconMenu }" class="menu-function">
+        <n-button quaternary circle type="primary" size="large" @click="handleCollapse">
+          <template #icon>
+            <n-icon>
+              <CaretBackCircleSharp v-show="!collapsed" />
+              <CaretForwardCircle v-show="collapsed" />
+            </n-icon>
+          </template>
+        </n-button>
+
+        <n-button quaternary circle type="primary" size="large" @click="handleExit">
+          <template #icon>
+            <n-icon><Exit /></n-icon>
+          </template>
+        </n-button>
+      </div>
+    </div>
+  </n-layout-sider>
 </template>
 
 <script setup lang="ts">
@@ -71,23 +43,24 @@ import { ref, computed, watch } from "vue";
 import { Logo } from "@/components/index.ts";
 import { SiderBarMode, LayoutMode } from "@/preference/index.ts";
 import { CaretBackCircleSharp, CaretForwardCircle, Exit } from "@vicons/ionicons5";
-import { useMenu, usePreference, type SiderMenuTreeNode } from "@/store/modules/index.ts";
+import { useMenu, usePreference, useMobileOperation, type SiderMenuTreeNode } from "@/store/modules/index.ts";
 import { type MenuOption } from "naive-ui";
 import { useSystem } from "@/hooks/useSystem.ts";
 
 defineOptions({
-  name: "MenuContainer",
+  name: "MenuContainer"
 });
 
 const menuStore = useMenu();
 const preferenceStore = usePreference();
+const mobileStore = useMobileOperation();
 const { exit } = useSystem();
 
 const singleMenus = computed(() => {
-  return menuStore.siderMenuTree.map(route => {
+  return menuStore.siderMenuTree.map((route) => {
     return {
       ...route,
-      children: undefined,
+      children: undefined
     };
   });
 });
@@ -164,23 +137,31 @@ const handleIconMenuChange = (key: number) => {
 
   const find = menuStore.siderMenuTree.find((item) => item.id === key);
   if (find?.children) {
-    menuList.value = find.children as unknown as MenuOption[] || [];
+    menuList.value = (find.children as unknown as MenuOption[]) || [];
   } else {
     menuList.value = [];
   }
 };
 
-watch(() => showIconMenu.value, (value: boolean) => {
-  if (value) {
-    menuList.value = [];
-  } else {
-    menuList.value = menuStore.siderMenuTree;
-  }
-}, { immediate: true });
+watch(
+  () => showIconMenu.value,
+  (value: boolean) => {
+    if (value) {
+      menuList.value = [];
+    } else {
+      menuList.value = menuStore.siderMenuTree;
+    }
+  },
+  { immediate: true }
+);
 
-watch(() => menuStore.siderMenuTree, () => {
-  if (!showIconMenu.value) doubleMenuTree.value = menuStore.siderMenuTree;
-}, { immediate: true, deep: true });
+watch(
+  () => menuStore.siderMenuTree,
+  () => {
+    if (!showIconMenu.value) doubleMenuTree.value = menuStore.siderMenuTree;
+  },
+  { immediate: true, deep: true }
+);
 
 const handleCollapse = () => preferenceStore.updateSiderBar({ collapsed: !preferenceStore.preference.siderBar.collapsed });
 const handleExit = () => exit();
@@ -259,7 +240,7 @@ const handleExit = () => exit();
     overflow: hidden;
 
     &.menu-function-expand {
-      flex-wrap: wrap;            // 展开时恢复正常换行
+      flex-wrap: wrap; // 展开时恢复正常换行
       flex-direction: row-reverse;
     }
   }
@@ -278,6 +259,10 @@ const handleExit = () => exit();
 @media screen and (max-width: 500px) {
   .n-layout-sider {
     display: none;
+  }
+
+  .mobile-menu {
+    display: block;
   }
 }
 </style>

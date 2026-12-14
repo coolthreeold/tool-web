@@ -16,7 +16,8 @@ export async function injectGlobalLoading() {
     const temp = document.createElement("div");
     temp.innerHTML = htmlText;
 
-    let color1 = "", color2 = "";
+    let color1 = "",
+      color2 = "";
     const preferenceHistory = preferenceLocalStorage.getPreferenceStorage(true);
     if (preferenceHistory && preferenceHistory.theme.themeMode === ThemeMode.dark) {
       color1 = darkTheme.common.baseColor;

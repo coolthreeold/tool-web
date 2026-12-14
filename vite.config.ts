@@ -44,8 +44,8 @@ export default ({ mode }: ConfigEnv) => {
           NaiveUiResolver(),
           IconsResolver({
             prefix: "i",
-            enabledCollections: ["icon"],
-          }),
+            enabledCollections: ["icon"]
+          })
         ]
       }),
       Icons({ compiler: "vue3" }),
@@ -62,7 +62,7 @@ export default ({ mode }: ConfigEnv) => {
         cache: false // 调试阶段关掉缓存，避免一直用旧结果
       }),
       VitePluginVueDevTools(),
-      svgLoader(),
+      svgLoader()
     ],
     dev: {
       sourcemap: true // 开发环境开启sourcemap，方便调试
@@ -115,15 +115,12 @@ export default ({ mode }: ConfigEnv) => {
         "/tool/api": {
           target: env.VITE_SERVER,
           changeOrigin: true,
-          rewrite: path => {
+          rewrite: (path) => {
             const out = path.replace(/^\/tool\/api/, env.VITE_BASE_URL);
-            console.log("proxy in :", path);
-            console.log("proxy out:", out);
-
             return out;
           }
-        },
-      },
-    },
+        }
+      }
+    }
   });
 };

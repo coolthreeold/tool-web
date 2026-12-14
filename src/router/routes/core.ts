@@ -7,7 +7,7 @@ export interface MenuNode {
   meta: Record<string, string>;
   component?: Promise<unknown>;
   children?: RouteRecordRaw[];
-};
+}
 
 export const LOGIN_PATH = "/login";
 
@@ -16,24 +16,24 @@ export const BASIC_ROUTES = [
     path: "/",
     name: "Layout",
     component: () => import("@/layout/index.vue"),
-    children: [],
+    children: []
   },
   {
     path: "/login",
     name: "Login",
     component: () => import("@/views/login/index.vue"),
     meta: {
-      title: "登录 DT Utils",
-    },
+      title: "登录 DT Utils"
+    }
   },
   {
     path: "/:pathMatch(.*)*",
     name: "pageNotFound",
     component: () => import("@/views/notFund/pageNotFund.vue"),
     meta: {
-      title: "404",
-    },
-  },
+      title: "404"
+    }
+  }
 ];
 
 export const formatRoute = (node: MENU_ITEM, redirectPreffix?: RouteRecordRedirectOption) => {
@@ -42,8 +42,8 @@ export const formatRoute = (node: MENU_ITEM, redirectPreffix?: RouteRecordRedire
     name: node.name,
     meta: {
       title: node.title,
-      icon: node.icon,
-    },
+      icon: node.icon
+    }
   };
 
   if (node.children && node.children.length) {
@@ -59,13 +59,9 @@ export const formatRoute = (node: MENU_ITEM, redirectPreffix?: RouteRecordRedire
   return route as RouteRecordRaw;
 };
 
-
 // 将菜单树转换为路由树
-export const transformMenutreeToRouteTree = (
-  menus: MENU_ITEM[],
-  redirectPreffix?: RouteRecordRedirectOption
-): RouteRecordRaw[] => {
-  return menus.map(node => {
+export const transformMenutreeToRouteTree = (menus: MENU_ITEM[], redirectPreffix?: RouteRecordRedirectOption): RouteRecordRaw[] => {
+  return menus.map((node) => {
     return formatRoute(node, redirectPreffix);
   }) as RouteRecordRaw[];
 };

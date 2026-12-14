@@ -19,7 +19,7 @@
 import { ref, computed, toRefs } from "vue";
 import { CustomForm, CustomFormColumnType, type CustomFormColumn } from "@/components/index.ts";
 import { type FormValidationError } from "naive-ui";
-import { usePreference } from "@/store/modules/usePreference.ts"
+import { usePreference } from "@/store/modules/usePreference.ts";
 
 defineOptions({
   name: "RegisterLogin"

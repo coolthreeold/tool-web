@@ -12,6 +12,10 @@ import "./assets/css/reset.css";
 import { injectGlobalLoading } from "./plugins/loading.ts";
 import { preferenceStorage } from "./preference/index.ts";
 
+import "github-markdown-css/github-markdown.css";
+import "github-markdown-css/github-markdown-light.css";
+import "github-markdown-css/github-markdown-dark.css";
+
 export const bootstrap = async () => {
   // 初始化未完成时加载自定义loading
   preferenceStorage.initPreference();

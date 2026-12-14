@@ -2,27 +2,20 @@
  * @FileDescription: 水平菜单
 -->
 <template>
-  <n-menu
-    :options="menuStore.siderMenuTree"
-    mode="horizontal"
-    :icon-size="16"
-    :responsive="true"
-    key-field="key"
-  />
+  <n-menu :options="menuStore.siderMenuTree" mode="horizontal" :icon-size="16" :responsive="true" key-field="key" />
 </template>
 
 <script setup lang="ts">
 import { useMenu } from "@/store/modules/index.ts";
 
 defineOptions({
-  name: "HorizationMenu",
+  name: "HorizationMenu"
 });
 
 const menuStore = useMenu();
 </script>
 
 <style scoped lang="scss">
-
 @media screen and (max-width: 768px) {
   .n-menu {
     flex: 0;

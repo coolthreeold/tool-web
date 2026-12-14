@@ -2,7 +2,7 @@
  * @FileDescription: 新增菜单
 -->
 <template>
-  <n-drawer v-model:show="showModel" preset="card" style="width: 400px;">
+  <n-drawer v-model:show="showModel" preset="card" style="width: 400px">
     <n-drawer-content :title="title" closable>
       <CustomForm ref="customFormRef" v-model="formState" :columns="columns" :rules="rules" />
 
@@ -28,13 +28,13 @@ import { pinyin } from "pinyin-pro";
 import { cloneDeep } from "lodash";
 
 defineOptions({
-  name: "NewMenuModel",
+  name: "NewMenuModel"
 });
 
 interface Props {
   modelValue: boolean;
   isEdit: boolean;
-};
+}
 
 const props = withDefaults(defineProps<Props>(), {});
 const emit = defineEmits(["update:modelValue", "update:isEdit", "refresh"]);
@@ -50,7 +50,7 @@ const showModel = computed({
   set: (val) => {
     emit("update:modelValue", val);
     emit("update:isEdit", false);
-  },
+  }
 });
 
 const formState = ref<MenuCreateParams>({
@@ -61,7 +61,7 @@ const formState = ref<MenuCreateParams>({
   icon: "",
   parentId: 0,
   sort: 0,
-  title: "",
+  title: ""
 });
 
 const themeVars = useThemeVars();
@@ -75,7 +75,9 @@ const handleSearch = (pattern: string) => {
 };
 
 const getFirstLetters = (str: string): string => {
-  return pinyin(str, { pattern: "first", toneType: "none", type: "array" }).map(s => s.toUpperCase()).join("");
+  return pinyin(str, { pattern: "first", toneType: "none", type: "array" })
+    .map((s) => s.toUpperCase())
+    .join("");
 };
 
 const columns = ref<CustomFormColumn[]>([
@@ -88,47 +90,47 @@ const columns = ref<CustomFormColumn[]>([
       onInput: (val) => {
         formState.value.code = getFirstLetters(val);
       }
-    },
+    }
   },
   {
     label: "菜单编码",
     path: "code",
     inputType: CustomFormColumnType.Input,
     props: {
-      placeholder: "请输入菜单编码",
-    },
+      placeholder: "请输入菜单编码"
+    }
   },
   {
     label: "路由路径",
     path: "path",
     inputType: CustomFormColumnType.Input,
     props: {
-      placeholder: "请输入路由路径",
-    },
+      placeholder: "请输入路由路径"
+    }
   },
   {
     label: "组件名称",
     path: "name",
     inputType: CustomFormColumnType.Input,
     props: {
-      placeholder: "请输入组件名称",
-    },
+      placeholder: "请输入组件名称"
+    }
   },
   {
     label: "页面路径",
     path: "component",
     inputType: CustomFormColumnType.Input,
     props: {
-      placeholder: "请输入页面路径",
-    },
+      placeholder: "请输入页面路径"
+    }
   },
   {
     label: "菜单类型",
     path: "type",
     inputType: CustomFormColumnType.Select,
     props: {
-      placeholder: "请选择菜单类型",
-    },
+      placeholder: "请选择菜单类型"
+    }
   },
   {
     label: "图标",
@@ -139,15 +141,15 @@ const columns = ref<CustomFormColumn[]>([
       options: [],
       filterable: true,
       onSearch: handleSearch
-    },
+    }
   },
   {
     label: "排序",
     path: "sort",
     inputType: CustomFormColumnType.Number,
     props: {
-      placeholder: "请输入菜单序号",
-    },
+      placeholder: "请输入菜单序号"
+    }
   }
 ]);
 
@@ -159,7 +161,7 @@ const rules = ref({
   title: {
     required: true,
     message: "请输入菜单名称",
-    trigger: ["blur", "input"],
+    trigger: ["blur", "input"]
   },
   name: {
     message: "请输入组件名称",
@@ -186,8 +188,8 @@ const rules = ref({
   path: {
     required: true,
     message: "请输入菜单路径",
-    trigger: ["blur", "input"],
-  },
+    trigger: ["blur", "input"]
+  }
   // component: {
   //   required: true,
   //   message: "请输入页面路径",
@@ -207,33 +209,34 @@ const handleSubmit = async () => {
       api({
         ...formState.value,
         parentId: props.isEdit ? menuStore.currentNode?.parentId || 0 : menuStore.currentNode?.id || 0,
-        id: menuStore.currentNode?.id || undefined,
-      }).then(res => {
-        if (res.code === 200) {
-          if (props.isEdit) {
-            const findIndex = menuStore.menus.findIndex(f => f.id === res.data.id);
-            if (findIndex !== -1) menuStore.updateMenus(findIndex, 1, res.data);
-          } else {
-            menuStore.updateMenus(menuStore.menus.length - 1, 0, res.data);
-          }
+        id: menuStore.currentNode?.id || undefined
+      })
+        .then((res) => {
+          if (res.code === 200) {
+            if (props.isEdit) {
+              const findIndex = menuStore.menus.findIndex((f) => f.id === res.data.id);
+              if (findIndex !== -1) menuStore.updateMenus(findIndex, 1, res.data);
+            } else {
+              menuStore.updateMenus(menuStore.menus.length - 1, 0, res.data);
+            }
 
-          emit("update:isEdit", false);
-          emit("update:modelValue", false);
-          message.success("保存成功");
-        }
-      }).finally(() => {
-        submitLoading.value = false;
-      });
+            emit("update:isEdit", false);
+            emit("update:modelValue", false);
+            message.success("保存成功");
+          }
+        })
+        .finally(() => {
+          submitLoading.value = false;
+        });
     } else {
       submitLoading.value = false;
     }
   });
 };
 
-  console.log("---------------");
-watch(() => props.modelValue, (visible: boolean) => {
-  console.log("---------------");
-
+watch(
+  () => props.modelValue,
+  (visible: boolean) => {
     if (!visible) return;
 
     if (props.isEdit && menuStore.currentNode) {
@@ -246,7 +249,7 @@ watch(() => props.modelValue, (visible: boolean) => {
         icon: node.icon ?? "",
         parentId: node.parentId ?? 0,
         sort: node.sort ?? 0,
-        title: node.title ?? "",
+        title: node.title ?? ""
       };
     } else {
       formState.value = {
@@ -257,14 +260,12 @@ watch(() => props.modelValue, (visible: boolean) => {
         icon: "",
         parentId: 0,
         sort: 0,
-        title: "",
+        title: ""
       };
     }
   },
-  { immediate: true },
+  { immediate: true }
 );
 </script>
 
-<style scoped lang="scss">
-
-</style>
+<style scoped lang="scss"></style>

@@ -1,10 +1,10 @@
 <template>
   <n-config-provider :theme="preferenceStore.theme" :theme-overrides="preferenceStore.themeOverrides" :component-options="componentOptions">
-    <n-global-style />
     <n-message-provider>
       <n-notification-provider>
         <n-modal-provider>
           <RouterView />
+          <n-global-style />
         </n-modal-provider>
       </n-notification-provider>
     </n-message-provider>

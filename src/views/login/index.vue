@@ -38,7 +38,6 @@ defineOptions({
   name: "Login"
 });
 
-
 const preferenceStore = usePreference();
 
 const textStyle = computed(() => {

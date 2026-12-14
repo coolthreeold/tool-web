@@ -103,8 +103,6 @@ const rules = ref({
     message: "请同意XXX隐私政策",
     validator: (_: FormItemRule, value: string[]) => {
       return new Promise<void>((resolve, reject) => {
-        console.log(!value || value.length === 0, value, formState.value.agree);
-
         if (!value || value.length === 0) {
           reject("请勾选XXX隐私政策");
         } else {
@@ -118,13 +116,6 @@ const rules = ref({
 // const message = useMessage();
 const customFormRef = ref();
 const handleLogin = () => {
-  console.log(formState.value);
-
-  // if (!formState.value.agree) {
-  //   message.warning("请勾选XXX隐私政策");
-  //   return;
-  // }
-
   customFormRef.value?.validate((error: Array<FormValidationError>) => {
     if (!error) {
       console.log("登录成功");

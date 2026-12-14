@@ -17,13 +17,13 @@ import SwitchTheme from "./switchTheme.vue";
 import { usePreference } from "@/store/modules/usePreference.ts";
 
 defineOptions({
-  name: "SwitchSetting",
+  name: "SwitchSetting"
 });
 
 const preferenceStore = usePreference();
 
 const styleComputed = computed(() => ({
-  background: preferenceStore.theme?.common?.borderColor,
+  background: preferenceStore.theme?.common?.borderColor
 }));
 </script>
 

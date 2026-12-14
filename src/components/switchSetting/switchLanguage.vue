@@ -18,8 +18,8 @@ defineOptions({
 const props = defineProps({
   size: {
     type: Number,
-    default: 16,
-  },
+    default: 16
+  }
 });
 
 const options = ref([

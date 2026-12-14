@@ -8,7 +8,7 @@ export const defaultPreference: Preference = {
     layout: "vertical",
     virificationCodeTime: 0,
     virificationSeconds: 0,
-    token: "",
+    token: ""
   },
   // 语言配置
   language: {
@@ -19,7 +19,7 @@ export const defaultPreference: Preference = {
     name: "",
     key: null,
     themeMode: null,
-    themeFollowSystem: true,
+    themeFollowSystem: true
   },
   // logo 配置
   logo: {
@@ -36,7 +36,7 @@ export const defaultPreference: Preference = {
     show: true,
     mode: "normal",
     collapsed: false,
-    isDark: false,
+    isDark: false
   },
   // 头部配置
   header: {
@@ -46,7 +46,7 @@ export const defaultPreference: Preference = {
     showSetting: true,
     showLanguage: true,
     showSearch: true
-  },
+  }
 };
 
 export const deepCloneDefaultPreference = () => deepClone<Preference>(defaultPreference);

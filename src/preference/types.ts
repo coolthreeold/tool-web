@@ -9,19 +9,19 @@ export const LayoutMode = {
   // 侧边
   sider: "sider",
   // 混合
-  mixture: "mixture",
+  mixture: "mixture"
 } as const;
 
 // 主题类型 暗黑 | 浅色
 export const ThemeMode = {
   dark: "dark",
-  light: "light",
+  light: "light"
 } as const;
 
 // 侧边栏类型 常规 | 图标 | 双列
 export const SiderBarMode = {
   normal: "normal",
-  "double-column": "double-column",
+  "double-column": "double-column"
 } as const;
 
 export type LayoutModeType = keyof typeof LayoutMode;
@@ -124,7 +124,7 @@ export interface Preference {
 }
 
 export type DeepPartial<T> = {
-  [K in keyof T]?: T[K] extends object ? DeepPartial<T[K]> : T[K]
-}
+  [K in keyof T]?: T[K] extends object ? DeepPartial<T[K]> : T[K];
+};
 
 export type PreferencePatch = DeepPartial<Preference>;
