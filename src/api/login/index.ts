@@ -5,4 +5,8 @@ export const login: Login = (params) => {
   return instance.post("/auth/login", params);
 };
 
+export const register: Login = (params) => {
+  return instance.post("/user/register", params);
+};
+
 export * from "./types.ts";

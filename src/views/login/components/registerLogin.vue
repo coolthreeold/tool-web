@@ -14,13 +14,14 @@
 import { ref } from "vue";
 import { CustomForm, CustomFormColumnType, type CustomFormColumn } from "@/components/index.ts";
 import type { FormItemRule, FormValidationError } from "naive-ui";
+import { register } from "@/api/login/index.ts";
+import { useRouter } from "vue-router";
 
 defineOptions({
   name: "RegisterLogin"
 });
 
 const emit = defineEmits(["back"]);
-
 const formState = ref({
   username: "",
   password: "",
@@ -113,12 +114,20 @@ const rules = ref({
   }
 });
 
-// const message = useMessage();
 const customFormRef = ref();
+const router = useRouter();
 const handleLogin = () => {
   customFormRef.value?.validate((error: Array<FormValidationError>) => {
     if (!error) {
       console.log("登录成功");
+      register({
+        username: formState.value.username.trim(),
+        password: formState.value.password.trim(),
+      }).then(res => {
+        if (res.code === 200) {
+          router.push("/");
+        }
+      });
       return;
     }
   });

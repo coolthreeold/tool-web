@@ -9,8 +9,14 @@
       <slot />
 
       <div v-show="props.loginMethod === 'password'" class="login-method">
-        <n-button @click="emit('loginMethod', 'phone')">手机登录</n-button>
-        <n-button @click="emit('loginMethod', 'wx')">二维码登录</n-button>
+        <!-- <n-button @click="emit('loginMethod', 'phone')">手机登录</n-button> -->
+        <n-button class="login-way">
+          <n-ellipsis style="flex: 1;">手机登录(暂未开放)</n-ellipsis>
+        </n-button>
+        <n-button class="login-way">
+          <n-ellipsis>二维码登录(暂未开放)</n-ellipsis>
+        </n-button>
+        <!-- <n-button @click="emit('loginMethod', 'wx')">二维码登录</n-button> -->
         <n-button @click="emit('loginMethod', 'register')">注册</n-button>
       </div>
     </NCard>
@@ -71,6 +77,12 @@ watch(
     .n-button {
       flex: 1;
     }
+  }
+}
+
+@media screen and (max-width: 500px) {
+  .login-way {
+    width: 100px;
   }
 }
 </style>
