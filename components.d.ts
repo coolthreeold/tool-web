@@ -11,8 +11,6 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
-    Conversation: typeof import('./src/components/conversation/index.vue')['default']
-    ConversationHistory: typeof import('./src/components/conversation/components/conversationHistory.vue')['default']
     Descriptions: typeof import('./src/components/descriptions/index.vue')['default']
     Form: typeof import('./src/components/form/index.vue')['default']
     Loading: typeof import('./src/components/loading/index.vue')['default']
@@ -29,7 +27,6 @@ declare module 'vue' {
     NEl: typeof import('naive-ui')['NEl']
     NEllipsis: typeof import('naive-ui')['NEllipsis']
     NEmpty: typeof import('naive-ui')['NEmpty']
-    NFlesx: typeof import('naive-ui')['NFlesx']
     NFlex: typeof import('naive-ui')['NFlex']
     NGlobalStyle: typeof import('naive-ui')['NGlobalStyle']
     NGrid: typeof import('naive-ui')['NGrid']
@@ -52,13 +49,10 @@ declare module 'vue' {
     NScrollbar: typeof import('naive-ui')['NScrollbar']
     NSpace: typeof import('naive-ui')['NSpace']
     NSpin: typeof import('naive-ui')['NSpin']
-    NSpion: typeof import('naive-ui')['NSpion']
     NSplit: typeof import('naive-ui')['NSplit']
     NSwitch: typeof import('naive-ui')['NSwitch']
     NTabPane: typeof import('naive-ui')['NTabPane']
     NTabs: typeof import('naive-ui')['NTabs']
-    NThemeEdit: typeof import('naive-ui')['NThemeEdit']
-    NThemeEditor: typeof import('naive-ui')['NThemeEditor']
     NTooltip: typeof import('naive-ui')['NTooltip']
     NTree: typeof import('naive-ui')['NTree']
     RouterLink: typeof import('vue-router')['RouterLink']

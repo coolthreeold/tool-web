@@ -7,7 +7,7 @@
       <n-spin :show="loading">
         <n-scrollbar ref="scrollRef" @scroll="handleScroll">
           <div ref="listRef" class="message-list">
-            <div v-for="msg in messages" :key="msg.id" class="message-item">
+            <div v-for="msg in messages" :key="msg.key" class="message-item">
               <template v-if="msg.content">
                 <div v-if="msg.role === 'user'" :class="`message-${msg.role}`">
                   <span>{{ msg.content }}</span>
@@ -24,21 +24,23 @@
       </n-spin>
     </div>
 
+    <n-empty v-if="!messages.length" :show-icon="false" size="huge" description="有什么问题，都可以问我哦" />
+
     <div class="conversation-window-area">
       <n-input
         v-model:value.trim="inputValue"
         :autosize="{
-          minRows: 3,
-          maxRows: 3
+          minRows: 2,
+          maxRows: 2
         }"
         type="textarea"
         placeholder="请输入内容"
-        @keydown.enter="handleSend"
+        @keydown="handleKeydown"
       />
 
       <n-flex justify="end" align="center" :style="{ background: themeVars.inputColor }">
         <div class="conversation-window-area-icon-wrap">
-          <n-icon :size="30" @click.enter="handleSend">
+          <n-icon :size="30" @click="handleSend">
             <StopCircleOutline v-if="streaming" />
             <ArrowUpCircleSharp v-else />
           </n-icon>
@@ -53,7 +55,6 @@ import { ref, watch, onMounted, nextTick } from "vue";
 import MarkdownRenderer from "./markdownRenderer.vue";
 import { ArrowUpCircleSharp, StopCircleOutline } from "@vicons/ionicons5";
 import { useThemeVars } from "naive-ui";
-import type { Conversation } from "@/api/ai/index.ts";
 import { useChatStream } from "@/views/ai/conversation/SSEservice/useService.ts";
 import { type ChatMessage } from "../SSEservice/useService.ts";
 
@@ -61,18 +62,10 @@ defineOptions({
   name: "ConversationWindow"
 });
 
-interface Props {
-  conversation?: Conversation;
-}
-
-const props = withDefaults(defineProps<Props>(), {
-  conversation: undefined
-});
-const emit = defineEmits(["createConversation"]);
-
 const themeVars = useThemeVars();
-const { messages, streaming, loading, send, stop, loadHistory } = useChatStream(props);
+const { messages, streaming, send, stop, agentStore, conversation } = useChatStream();
 
+const loading = ref(false);
 const scrollRef = ref();
 const listRef = ref();
 const pinnedBottom = ref(true);
@@ -83,8 +76,8 @@ const handleScroll = () => {
 };
 
 const handlerStatus = (message: ChatMessage) => {
-  if (message.status === "assistant") {
-    return;
+  if (message.status === "sending") {
+    return "正在思考...";
   } else if (message.status === "aborted") {
     return "已停止生成";
   } else if (message.status === "failed") {
@@ -95,41 +88,33 @@ const handlerStatus = (message: ChatMessage) => {
 };
 
 const inputValue = ref("");
+const handleKeydown = async (e: KeyboardEvent) => {
+  if (e.key !== 'Enter') return;
+
+  if (e.isComposing || e.keyCode === 229) return;
+
+  if (e.shiftKey) return;
+
+  e.preventDefault();
+  await handleSend();
+}
+
 const handleSend = async () => {
+  const text = inputValue.value;
+  if (!text.trim()) return;
   if (streaming.value) {
     stop();
     return;
   }
+  streaming.value = true;
 
-  if (!props.conversation) {
-    await emit("createConversation", inputValue.value, async () => {
-      await reSend();
-    });
 
-    return;
-  }
+  if (!conversation.value) await agentStore.createConversation(inputValue.value, false);
 
-  await reSend();
-};
-
-const reSend = async () => {
-  const text = inputValue.value;
-  if (!text.trim() || streaming.value) return;
   inputValue.value = "";
   pinnedBottom.value = true;
   await send(text);
 };
-
-watch(
-  () => props.conversation?.id,
-  () => {
-    if (props.conversation && props.conversation.id) {
-      messages.value = [];
-      loadHistory();
-    }
-  },
-  { immediate: true }
-);
 
 const scrollToBottom = async () => {
   await nextTick();
@@ -181,7 +166,14 @@ onMounted(async () => {
   }
 
   .conversation-window-area {
+    box-shadow: var(--box-shadow-2);
+    border-radius: 20px;
+    padding: 20px;
+    margin: 10px 10px 20px 10px;
+
     .n-input {
+      border: 0;
+      font-size: 18px;
       background-color: var(--n-color) !important;
       border-bottom-left-radius: 0px !important;
       border-bottom-right-radius: 0px !important;
@@ -194,10 +186,14 @@ onMounted(async () => {
       :deep(.n-input__textarea-el) {
         padding-bottom: 0 !important;
       }
+
+      :deep(.n-input__border) {
+        border: none;
+      }
     }
 
     .n-flex {
-      padding: 10px;
+      padding: 6px;
       border-bottom-left-radius: var(--border-radius);
       border-bottom-right-radius: var(--border-radius);
     }

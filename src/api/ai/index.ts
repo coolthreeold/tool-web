@@ -36,11 +36,15 @@ export type MessageRole = "user" | "assistant";
 export type MessageStatus = "sending" | "streaming" | "done" | "aborted" | "failed" | "completed";
 
 export type HistoryMessage = {
-  id: number;
+  key: string;
+  id?: number;
   role: MessageRole;
   content: string;
-  status: MessageStatus;
-  createdAt: string;
+  status: MessageStatus | MessageRole;
+  error?: string;
+  promptTokens: number;
+  completionTokens: number;
+  totalTokens: number;
 };
 
 export const createMessage = (param: MessageItemParam) => {
@@ -48,7 +52,7 @@ export const createMessage = (param: MessageItemParam) => {
 };
 
 export const getMessageHistory = (conversationId: number) => {
-  return instance.get<HistoryMessage[]>("/ai/getMessageHistory" + conversationId);
+  return instance.get<HistoryMessage[]>("/ai/messages/" + conversationId);
 };
 
 export const batchDeleteConversation = (param: { ids: number[] }) => {

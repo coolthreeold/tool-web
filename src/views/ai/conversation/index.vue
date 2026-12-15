@@ -7,72 +7,34 @@
     <n-el v-show="showHistory" tag="div" class="conversation-marsk" @click="showHistory = !showHistory" />
 
     <div class="conversation-content">
-      <ConversationHistory v-model="conversation" :conversations="conversations" @insert="createConversations" @refresh="handleRefreshConversation" @select="handleSelectConversation" />
+      <ConversationHistory />
 
-      <ConversationWindow :inert="showHistory ? true : undefined" :conversation="conversation" @create-conversation="createConversationWindow" />
+      <ConversationWindow :inert="showHistory ? true : undefined" />
     </div>
+
+
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import ConversationHeader from "./components/conversationHeader.vue";
 import ConversationHistory from "./components/conversationHistory.vue";
 import ConversationWindow from "./components/conversationWindow.vue";
-import { useAuth } from "@/store/modules/useAuth.ts";
-import { getConversationHistory, createConversation, type Conversation } from "@/api/ai/index.ts";
+import { useAgent } from "@/store/modules/index.ts";
 
 defineOptions({
   name: "Conversation"
 });
 
-const authStore = useAuth();
-
 const showHistory = ref(false);
-const conversations = ref<Conversation[]>([]);
-const isRefresh = ref(false);
-const handleRefreshConversation = () => {
-  isRefresh.value = true;
-  getConversations();
-};
 
-const handleSelectConversation = (item: Conversation | undefined) => {
-  conversation.value = item;
-};
+const agentStore = useAgent();
+const conversation = computed(() => {
+  return agentStore.currentConversation;
+});
 
-const getConversations = () => {
-  getConversationHistory(authStore.userInfo!.id)
-    .then((res) => {
-      if (res.code === 200) {
-        conversations.value = res.data;
-        if (!isRefresh.value) conversation.value = res.data[0];
-      }
-    })
-    .finally(() => {
-      isRefresh.value = false;
-    });
-};
-
-const conversation = ref<Conversation | undefined>();
-
-const createConversations = (title: string, callback?: () => void) => {
-  createConversation({ userId: authStore.userInfo!.id, title: title ?? "新对话" })
-    .then((res) => {
-      if (res.code === 200) {
-        conversations.value.push(res.data);
-        conversation.value = res.data;
-      }
-    })
-    .finally(() => {
-      if (callback) callback();
-    });
-};
-
-const createConversationWindow = (title: string, callback: () => void) => {
-  createConversations(title, callback);
-};
-
-getConversations();
+agentStore.init();
 </script>
 
 <style scoped lang="scss">

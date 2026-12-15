@@ -3,7 +3,7 @@
 -->
 <template>
   <n-el tag="div" class="conversation-history">
-    <template v-if="props.conversations && props.conversations.length">
+    <template v-if="agentStore.conversations && agentStore.conversations.length">
       <n-flex justify="end" class="conversation-history-controls">
         <template v-if="!isBatchOperation">
           <n-tooltip trigger="hover">
@@ -15,7 +15,7 @@
 
           <n-tooltip trigger="hover">
             <template #trigger>
-              <n-icon size="18" @click="emit('insert')"><ChatbubblesOutline /></n-icon>
+              <n-icon size="18" @click="agentStore.createConversation()"><ChatbubblesOutline /></n-icon>
             </template>
             开启新对话
           </n-tooltip>
@@ -27,7 +27,7 @@
 
             <n-tooltip trigger="hover">
               <template #trigger>
-                <n-icon size="18" color="var(--error-color)" @click="handleTrash"><TrashOutline /></n-icon>
+                <n-icon size="18" color="var(--error-color)" @click="handleBatchDelete"><TrashOutline /></n-icon>
               </template>
               删除
             </n-tooltip>
@@ -36,7 +36,13 @@
       </n-flex>
 
       <n-checkbox-group v-model:value="selectedIds">
-        <div v-for="item in props.conversations" :key="item.id" :class="{ 'active-item': props.modelValue?.id === item.id }" class="history-item" @click="emit('update:modelValue', item)">
+        <div
+          v-for="item in agentStore.conversations"
+          :key="item.id"
+          :class="{ 'active-item': agentStore.currentConversation?.id === item.id }"
+          class="history-item"
+          @click="agentStore.upddateCurrentConversation(item)"
+        >
           <slot name="history" :item="item">
             <n-checkbox v-show="isBatchOperation" :value="item.id" />
 
@@ -56,9 +62,9 @@
 
     <n-empty v-else description="暂无会话" />
 
-    <n-modal v-model:show="showModal" title="编辑对话名称" preset="card">
+    <n-modal v-model:show="showModal" title="编辑对话名称" preset="card" @esc="handleModalEsc">
       <div class="modal-content">
-        <n-input v-model:value="inputValue" placeholder="请输入对话名称" @esc="handleModalEsc" />
+        <n-input v-model:value="updateConversation!.title" placeholder="请输入对话名称" :status="modalInputStatus" />
       </div>
 
       <template #footer>
@@ -73,25 +79,25 @@
 
 <script setup lang="ts">
 import { computed, h, ref } from "vue";
-import { type Conversation, batchDeleteConversation, updateConversation } from "@/api/ai/index.ts";
+import { type Conversation } from "@/api/ai/index.ts";
 import { ListSharp, ChatbubblesOutline, EllipsisHorizontal, CreateOutline, TrashOutline } from "@vicons/ionicons5";
 import { NIcon, useThemeVars } from "naive-ui";
-import { message } from "@/utils/Message";
+import { useAgent } from "@/store/modules/index.ts";
 
 defineOptions({
   name: "ConversationHistory"
 });
 
-interface Props {
-  modelValue: Conversation | undefined;
-  conversations: Conversation[];
-}
-
-const props = withDefaults(defineProps<Props>(), {});
-const emit = defineEmits(["insert", "refresh", "update:modelValue"]);
 const themeVars = useThemeVars();
+const agentStore = useAgent();
+
 const isBatchOperation = ref(false);
-const selectedIds = ref<number[]>([]);
+const selectedIds = computed({
+  get: () => agentStore.selections,
+  set: (value: number[]) => {
+    agentStore.updateSelections(value);
+  }
+});
 const options = [
   {
     label: () => {
@@ -123,62 +129,50 @@ const handleBatchOperation = () => {
   isBatchOperation.value = !isBatchOperation.value;
 };
 
+const handleBatchDelete = () => {
+  agentStore.deleteConversation({ ids: selectedIds.value });
+};
+
 const checkedAll = computed({
-  get: () => selectedIds.value.length === props.conversations.length,
+  get: () => selectedIds.value.length === agentStore.conversations.length,
   set: (value: boolean) => {
-    selectedIds.value = value ? props.conversations.map((item) => item.id) : [];
-  }
+    selectedIds.value = value ? agentStore.conversations.map((item) => item.id) : [];
+  },
 });
 
-const handleTrash = () => {
-  if (props.modelValue && selectedIds.value.includes(props.modelValue.id)) {
-    emit("update:modelValue", undefined);
-  }
 
-  batchDeleteConversation({ ids: selectedIds.value }).then((res) => {
-    if (res.code == 200) {
-      message.success("删除成功");
-      selectedIds.value = [];
-      checkedAll.value = false;
-      emit("refresh");
-    }
-  });
-};
-
-const currentEdit = ref<Conversation>();
 const showModal = ref(false);
-const inputValue = ref("");
-const handleSelect = (key: string, item: Conversation) => {
-  if (key === "delete") {
-    selectedIds.value = [item.id];
-    handleTrash();
-  } else {
-    inputValue.value = item.title;
-    currentEdit.value = item;
+const modalInputStatus = computed(() => {
+  return updateConversation.value && updateConversation.value?.title.trim() ? "" : "error";
+});
+const updateConversation = ref<Conversation>();
+const handleSelect = (key: "delete" | "rename", item: Conversation) => {
+  if (key === "rename") {
     showModal.value = true;
+    updateConversation.value = item;
+  } else {
+    agentStore.deleteConversation({ ids: [item.id] });
   }
-};
-
-const handleModalEsc = () => {
-  currentEdit.value = undefined;
 };
 
 const handleCancel = () => {
-  inputValue.value = "";
-  currentEdit.value = undefined;
   showModal.value = false;
+  updateConversation.value = undefined;
 };
 
 const handleSubmit = () => {
-  updateConversation({ id: currentEdit.value!.id, title: inputValue.value }).then((res) => {
-    if (res.code === 200) {
-      currentEdit.value!.title = res.data!.title;
-      message.success("更新成功");
-      currentEdit.value = undefined;
-      inputValue.value = "";
-      showModal.value = false;
-    }
+  if (modalInputStatus.value === "error") return;
+
+  agentStore.updateConversation({
+    id: updateConversation.value!.id,
+    title: updateConversation.value!.title.trim()
+  }, (status) => {
+      if (status) handleCancel();
   });
+}
+
+const handleModalEsc = () => {
+  handleCancel();
 };
 </script>
 
