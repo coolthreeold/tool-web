@@ -16,6 +16,8 @@ import { CustomForm, CustomFormColumnType, type CustomFormColumn } from "@/compo
 import type { FormItemRule, FormValidationError } from "naive-ui";
 import { register } from "@/api/login/index.ts";
 import { useRouter } from "vue-router";
+import { message } from "@/utils/Message";
+import { useAuth } from "@/store/modules/index.ts";
 
 defineOptions({
   name: "RegisterLogin"
@@ -116,6 +118,7 @@ const rules = ref({
 
 const customFormRef = ref();
 const router = useRouter();
+const authStore = useAuth();
 const handleLogin = () => {
   customFormRef.value?.validate((error: Array<FormValidationError>) => {
     if (!error) {
@@ -125,6 +128,11 @@ const handleLogin = () => {
         password: formState.value.password.trim(),
       }).then(res => {
         if (res.code === 200) {
+          message.success("注册成功!");
+          authStore.updateToken(res.data.accessToken);
+          authStore.updateUserinfo(res.data.user);
+          authStore.updatePermissions(res.data.permissions);
+          authStore.updateIsSuperAdmin(res.data.isSuperAdmin);
           router.push("/");
         }
       });
