@@ -27,6 +27,7 @@ export const SiderBarMode = {
 export type LayoutModeType = keyof typeof LayoutMode;
 export type ThemeModeType = keyof typeof ThemeMode;
 export type SiderBarModeType = keyof typeof SiderBarMode;
+export type LanguageType = "zh-CN" | "en-US";
 
 // 系统偏好配置类型
 export interface PreferenceApp {
@@ -45,7 +46,7 @@ export interface PreferenceApp {
 // 语言配置类型
 export interface PreferenceLanguage {
   // 语言
-  language: string;
+  language: LanguageType;
 }
 
 // 主题配置类型

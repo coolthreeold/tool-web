@@ -1,3 +1,7 @@
+:root {
+  --linear-gradient-color: linear-gradient(90deg, #3b6ef5 0%, #7c5cf0 55%, #22d3ee 100%);
+}
+
 /* 1. 针对 Chrome, Edge, Safari 等 WebKit 内核浏览器 */
 ::-webkit-scrollbar {
   width: 8px;

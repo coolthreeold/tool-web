@@ -78,7 +78,6 @@ const handleShowMenu = () => {
   display: flex;
   align-items: center;
   padding: 0 8px;
-  display: flex;
 
   .logo {
     height: 50px;

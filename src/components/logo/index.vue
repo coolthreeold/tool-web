@@ -2,7 +2,7 @@
  * @FileDescription: logo
 -->
 <template>
-  <div v-show="showLogo" :style="wrapperStyle" class="logo">
+  <n-el v-show="showLogo" tag="div" :style="wrapperStyle" class="logo">
     <div v-show="props.showIcon" class="logo-icon">
       <span>&lt;/&gt;</span>
     </div>
@@ -10,7 +10,7 @@
     <div v-show="props.showTitle" class="logo__title">
       <h1 :style="{ fontSize: props.fontSize }">{{ props.title }}</h1>
     </div>
-  </div>
+  </n-el>
 </template>
 
 <script setup lang="ts">
@@ -81,10 +81,14 @@ const showLogo = computed(() => preference.preference.logo.show);
     font-weight: 700;
     line-height: normal;
     padding-top: 4px;
-    color: var(--n-text-color);
     animation: all 0.5s ease-in-out;
     white-space: nowrap;
     text-overflow: ellipsis;
+    background: linear-gradient(90deg, #3b6ef5 0%, #7c5cf0 55%, #22d3ee 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
   }
 }
 </style>

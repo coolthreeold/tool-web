@@ -3,7 +3,7 @@ import { defineStore } from "pinia";
 import { deepCloneDefaultPreference, preferenceStorage, ThemeMode } from "@/preference/index.ts";
 import { lightTheme, darkTheme, useOsTheme } from "naive-ui";
 import type { GlobalTheme, GlobalThemeOverrides } from "naive-ui";
-import type { Preference, ThemeModeType } from "@/preference/index.ts";
+import type { Preference, ThemeModeType, LanguageType } from "@/preference/index.ts";
 import { setThemeOverrides, type ThemeModuleMapKey } from "@/theme/index.ts";
 
 export type Theme = GlobalTheme;
@@ -26,6 +26,7 @@ export interface UsePreferenceState {
   resetPreference: () => void;
   reset: () => void;
   clear: () => void;
+  updateLanguage: (language: LanguageType) => void;
 }
 
 export const usePreference = defineStore("preference", (): UsePreferenceState => {
@@ -108,6 +109,11 @@ export const usePreference = defineStore("preference", (): UsePreferenceState =>
     savePreference();
   };
 
+  const updateLanguage = (language: LanguageType) => {
+    preference.value.language.language = language;
+    savePreference();
+  };
+
   // =================== 自定义主题配置 =========================
   /**
    * js 文件下使用这个做类型提示
@@ -152,6 +158,7 @@ export const usePreference = defineStore("preference", (): UsePreferenceState =>
     interval,
     updateThemeOverrides,
     virificationCodeCountDown,
+    updateLanguage,
     updateApp,
     updateTheme,
     updateHeader,

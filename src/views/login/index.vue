@@ -2,14 +2,22 @@
  * @FileDescription: 登录页
 -->
 <template>
-  <div :style="backgroudStyle" class="login">
+  <div class="login" :class="{ 'is-dark': preferenceStore.isDark }">
+    <div class="login-bg" aria-hidden="true">
+      <span class="login-bg__grid"></span>
+      <span class="login-bg__orb login-bg__orb--1"></span>
+      <span class="login-bg__orb login-bg__orb--2"></span>
+      <span class="login-bg__orb login-bg__orb--3"></span>
+    </div>
+
     <Logo />
     <SwitchSetting />
+
     <Transition name="scale-fade" appear>
-      <div class="login-inner">
-        <h1 :style="textStyle" class="login-inner__title">前端开发者工具箱</h1>
-        <h2 :style="textStyle" class="login-inner__subtitle">Vue3 + TypeScript + NaiveUI</h2>
-      </div>
+      <n-el tag="div" class="login-inner">
+        <h1 class="login-inner__title">DT 的个人网站</h1>
+        <h2 class="login-inner__subtitle">Vue3 + TypeScript + NaiveUI</h2>
+      </n-el>
     </Transition>
 
     <div class="login-card">
@@ -27,31 +35,14 @@ import PasswordLogin from "./components/passwordLogin.vue";
 import RegisterLogin from "./components/registerLogin.vue";
 import PhoneLogin from "./components/phoneLogin.vue";
 import WxLogin from "./components/wxLogin.vue";
-import LightBg from "@/assets/images/login/bg_light.png";
-import DarkBg from "@/assets/images/login/bg_dark.png";
-import { SwitchSetting } from "@/components/index.ts";
-import { Logo } from "@/components/index.ts";
+import { SwitchSetting, Logo } from "@/components/index.ts";
 import { usePreference } from "@/store/modules/usePreference.ts";
-import { ThemeMode } from "@/preference/index.ts";
 
 defineOptions({
   name: "Login"
 });
 
 const preferenceStore = usePreference();
-
-const textStyle = computed(() => {
-  return {
-    color: preferenceStore.theme?.Button?.common?.textColor2
-  };
-});
-
-const backgroudStyle = computed(() => {
-  return {
-    // backgroundColor: preferenceStore.theme?.common?.baseColor,
-    backgroundImage: `url(${preferenceStore.preference.theme.themeMode === ThemeMode.dark ? DarkBg : LightBg})`
-  };
-});
 
 // password(账号密码) | register(注册) | phone(手机号) | wx(微信二维码)
 type LoginMethod = "password" | "register" | "phone" | "wx";
@@ -64,15 +55,16 @@ const components = {
 };
 
 const loginTitle = computed(() => {
-  if (loginMethod.value === "phone") {
-    return "手机号登录";
-  } else if (loginMethod.value === "wx") {
-    return "微信扫码登录";
-  } else if (loginMethod.value === "register") {
-    return "注册账号";
+  switch (loginMethod.value) {
+    case "phone":
+      return "手机号登录";
+    case "wx":
+      return "微信扫码登录";
+    case "register":
+      return "注册账号";
+    default:
+      return "账号密码登录";
   }
-
-  return "账号密码登录";
 });
 
 const handleBack = () => {
@@ -82,63 +74,126 @@ const handleBack = () => {
 
 <style scoped lang="scss">
 .login {
+  position: relative;
   display: flex;
-  background: url("@/assets/images/login/bg_light.png");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
   height: 100%;
   width: 100%;
-  animation: all 0.3s ease-in-out;
+  overflow: hidden;
+  background-color: #f5f7fb;
+  transition: background-color 0.3s ease;
+
+  &.is-dark {
+    background-color: #0e1016;
+  }
 
   .logo {
     position: fixed;
     left: 20px;
     top: 20px;
+    z-index: 2;
+  }
+
+  // 渐变网格 + 流动光斑背景
+  .login-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    &__grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--n-border-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--n-border-color) 1px, transparent 1px);
+      background-size: 64px 64px;
+      opacity: 0.5;
+      -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 75%);
+      mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 75%);
+    }
+
+    &__orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.55;
+      animation: orbFloat 20s ease-in-out infinite;
+    }
+
+    &__orb--1 {
+      width: 560px;
+      height: 560px;
+      left: -140px;
+      top: -140px;
+      background: radial-gradient(circle at 30% 30%, #3b6ef5 0%, transparent 65%);
+    }
+
+    &__orb--2 {
+      width: 480px;
+      height: 480px;
+      right: -120px;
+      top: 12%;
+      background: radial-gradient(circle at 60% 40%, #7c5cf0 0%, transparent 65%);
+      animation-delay: -7s;
+    }
+
+    &__orb--3 {
+      width: 440px;
+      height: 440px;
+      left: 38%;
+      bottom: -180px;
+      background: radial-gradient(circle at 50% 50%, #22d3ee 0%, transparent 65%);
+      animation-delay: -13s;
+    }
   }
 
   .login-inner {
+    position: relative;
+    z-index: 1;
     flex: 1 1 50%;
     margin-top: 456px;
     margin-left: 154px;
 
-    .login-inner__title {
+    &__title {
       font-size: 72px;
       font-weight: 700;
+      color: color-mix(in oklch, var(--primary-color) 90%, rgba(255, 255, 255, 0.8));
       margin-bottom: -4px;
     }
 
-    .login-inner__subtitle {
+    &__subtitle {
       font-size: 38px;
       font-weight: 500;
       margin: 0;
+      background: var(--linear-gradient-color);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
     }
   }
 
   .login-card {
+    position: relative;
+    z-index: 1;
     flex: 1 1 50%;
     display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
 
-    .swith-tab {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 15px;
-      border-radius: 50%;
-      height: 44px;
+@keyframes orbFloat {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
 
-      &:hover {
-        filter: brightness(0.9);
-      }
+  33% {
+    transform: translate(46px, -32px) scale(1.06);
+  }
 
-      .n-icon:hover {
-        scale: 1.2;
-        cursor: pointer;
-      }
-    }
+  66% {
+    transform: translate(-32px, 24px) scale(0.94);
   }
 }
 
@@ -157,12 +212,8 @@ const handleBack = () => {
 }
 
 @media screen and (max-width: 1280px) {
-  .login {
-    background-image: none !important;
-
-    .login-inner {
-      display: none;
-    }
+  .login .login-inner {
+    display: none;
   }
 }
 

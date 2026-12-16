@@ -36,6 +36,7 @@ const styleComputed = computed(() => ({
   border-radius: 30px;
   display: flex;
   column-gap: 12px;
+  z-index: 20;
 
   &:hover {
     // filter: brightness(0.9);

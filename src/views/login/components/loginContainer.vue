@@ -24,8 +24,6 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from "vue";
-
 defineOptions({
   name: "LoginContainer"
 });
@@ -40,27 +38,14 @@ const props = withDefaults(defineProps<LoginContainerProps>(), {
 });
 
 const emit = defineEmits(["loginMethod"]);
-
-const refresh = ref(true);
-watch(
-  () => props.loginMethod,
-  () => {
-    refresh.value = false;
-
-    setTimeout(() => {
-      refresh.value = true;
-    }, 100);
-  }
-);
 </script>
 
 <style scoped lang="scss">
 .login-container {
   width: 436px;
   margin: auto;
-  // box-shadow: 0 0 12px var(--n-color);
-  border-radius: 6px;
-  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(31, 45, 61, 0.14);
 
   .login-container__title {
     color: var(--n-text-color);

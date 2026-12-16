@@ -22,7 +22,7 @@ import { type FormValidationError } from "naive-ui";
 import { usePreference } from "@/store/modules/usePreference.ts";
 
 defineOptions({
-  name: "RegisterLogin"
+  name: "PhoneLogin"
 });
 
 const emit = defineEmits(["back"]);
@@ -68,11 +68,6 @@ const rules = ref({
     required: true,
     trigger: ["input"],
     message: "请输入短信验证码"
-  },
-  agree: {
-    required: true,
-    trigger: ["change"],
-    message: "请同意XXX隐私政策"
   }
 });
 

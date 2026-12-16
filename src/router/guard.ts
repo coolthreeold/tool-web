@@ -6,10 +6,20 @@ import { LOGIN_PATH } from "@/router/routes/core.ts";
 // 路由守卫
 export const createRouterGuard = (router: Router) => {
   router.beforeEach(async (to) => {
-    if (to.path === LOGIN_PATH) return true;
-
     const authStore = useAuth();
     const menuStore = useMenu();
+
+    if (to.path === LOGIN_PATH) {
+      if (authStore.token) {
+        menuStore.treeRoutes.forEach(route => {
+          router.removeRoute(route.name!);
+        });
+        authStore.clear();
+        menuStore.clear();
+      }
+
+      return true;
+    }
 
     if (!authStore.token) {
       return {

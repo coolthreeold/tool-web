@@ -16,7 +16,7 @@ export const themeMaps = {
   [ThemeModuleMaps["light-twilight-purple"]]: lightTwilightPurple
 };
 
-export type ComponentSize = "small" | "medim" | "large";
+export type ComponentSize = "small" | "medium" | "large";
 
 interface Common {
   [key: string]: string;

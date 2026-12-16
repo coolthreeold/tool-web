@@ -10,10 +10,17 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { Language } from "@vicons/ionicons5";
+import { usePreference } from "@/store/modules/usePreference.ts";
+import type { LanguageType } from "@/preference/index.ts";
 
 defineOptions({
   name: "SwitchLanguage"
 });
+
+interface Option {
+  label: string;
+  key: LanguageType;
+}
 
 const props = defineProps({
   size: {
@@ -22,19 +29,20 @@ const props = defineProps({
   }
 });
 
-const options = ref([
+const options = ref<Option[]>([
   {
     label: "中文",
-    value: "zh-CN"
+    key: "zh-CN"
   },
   {
     label: "英文",
-    value: "en-US"
+    key: "en-US"
   }
 ]);
 
-const handleSelect = (value: string) => {
-  console.log("handleSelect", value);
+const preferenceStore = usePreference();
+const handleSelect = (value: LanguageType) => {
+  preferenceStore.updateLanguage(value);
 };
 </script>
 

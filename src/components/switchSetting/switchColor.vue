@@ -144,6 +144,6 @@ const handleChange = (item: SwitchItem) => {
 
 /* 正确：hover 父容器，修改变量 */
 .switch-color:hover {
-  --switch-color-width: 140px;
+  --switch-color-width: 160px;
 }
 </style>

@@ -4,7 +4,7 @@
 <template>
   <n-layout-footer class="footer-container">
     <div :style="aStyle" class="footer-content">
-      <a href="http://8.130.123.171/tool/#/" title="点击跳转 http://8.130.123.171/tool/#/" target="_blank">DT Utils</a>
+      <a href="http://dengtao.xin/tool/#/" title="点击跳转 http://dengtao.xin/tool/#/" target="_blank">DT</a>
     </div>
   </n-layout-footer>
 </template>

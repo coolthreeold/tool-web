@@ -170,16 +170,6 @@ const handleExit = () => exit();
 .n-layout-sider {
   min-height: 100%;
   overflow: hidden;
-
-  .n-config-provider {
-    height: 100%;
-    overflow: hidden;
-
-    .n-menu {
-      height: 100%;
-      overflow-y: auto;
-    }
-  }
 }
 
 .menu-wrap {
