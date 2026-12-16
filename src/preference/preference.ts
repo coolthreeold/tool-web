@@ -98,6 +98,7 @@ export class PreferenceStorage {
         const merged = mergePreference(this.preference, oPrefefence);
 
         this.preference = merged as Preference;
+        preferenceLocalStorage.removeOldPreferenceStorage();
       }
     } catch (error) {
       console.error("[preference] 读取失败，使用默认配置", error);
