@@ -8,13 +8,13 @@
         <div v-if="showIconMenu" class="menu-wrap-content-icons">
           <Logo :size="32" :show-title="false" font-size="24px" />
 
-          <n-menu :collapsed="true" :icon-size="16" :collapsed-icon-size="16" :options="singleMenus" :collapsed-width="60" :inverted="siderBar.isDark" key-field="key" @update:value="handleIconMenuChange" />
+          <n-menu :collapsed="true" :icon-size="16" :collapsed-icon-size="16" :options="singleMenus" :collapsed-width="60" :inverted="siderBar.isDark" key-field="id" @update:value="handleIconMenuChange" />
         </div>
 
         <div v-if="showMenuList" :class="{ 'menu-list-collapsed': collapsed }" class="menu-wrap-content-list">
           <Logo v-show="showMenuListLogo" :show-icon="showLogo" :size="32" font-size="24px" />
 
-          <n-menu ref="menuRef" :value="siderMenuTreeSelectedKeys" :options="menuStore.siderMenuTree" :icon-size="16" :inverted="siderBar.isDark" :collapsed="collapsed" :collapsed-icon-size="16" :collapsed-width="60" accordion key-field="key" />
+          <n-menu ref="menuRef" :value="siderMenuTreeSelectedKeys" :options="menuList" :icon-size="16" :inverted="siderBar.isDark" :collapsed="collapsed" :collapsed-icon-size="16" :collapsed-width="60" accordion key-field="id" />
         </div>
       </div>
 
@@ -44,7 +44,6 @@ import { Logo } from "@/components/index.ts";
 import { SiderBarMode, LayoutMode } from "@/preference/index.ts";
 import { CaretBackCircleSharp, CaretForwardCircle, Exit } from "@vicons/ionicons5";
 import { useMenu, usePreference, useMobileOperation, type SiderMenuTreeNode } from "@/store/modules/index.ts";
-import { type MenuOption } from "naive-ui";
 import { useSystem } from "@/hooks/useSystem.ts";
 
 defineOptions({
@@ -64,8 +63,6 @@ const singleMenus = computed(() => {
     };
   });
 });
-
-const doubleMenuTree = ref<SiderMenuTreeNode[]>();
 
 const siderMenuTreeSelectedKeys = computed(() => {
   return menuStore.siderMenuTreeSelectedKeys;
@@ -97,7 +94,7 @@ const showMenuList = computed(() => {
     return menuList.value.length > 0;
   }
 
-  return doubleMenuTree.value;
+  return menuList.value;
 });
 
 const collapsed = computed(() => {
@@ -119,7 +116,7 @@ const dynamicWidth = computed(() => {
     }
   }
 
-  return 230;
+  return 300;
 });
 
 const collapsedWidth = computed(() => {
@@ -130,14 +127,15 @@ const collapsedWidth = computed(() => {
   return 60;
 });
 
-const menuList = ref<MenuOption[]>([]);
+const menuList = ref<SiderMenuTreeNode[]>([]);
 
 const handleIconMenuChange = (key: number) => {
   if (!showIconMenu.value) return;
+    console.log("handleIconMenuChange");
 
   const find = menuStore.siderMenuTree.find((item) => item.id === key);
   if (find?.children) {
-    menuList.value = (find.children as unknown as MenuOption[]) || [];
+    menuList.value = find.children || [];
   } else {
     menuList.value = [];
   }
@@ -153,14 +151,6 @@ watch(
     }
   },
   { immediate: true }
-);
-
-watch(
-  () => menuStore.siderMenuTree,
-  () => {
-    if (!showIconMenu.value) doubleMenuTree.value = menuStore.siderMenuTree;
-  },
-  { immediate: true, deep: true }
 );
 
 const handleCollapse = () => preferenceStore.updateSiderBar({ collapsed: !preferenceStore.preference.siderBar.collapsed });

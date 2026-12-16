@@ -83,13 +83,6 @@ const dynamicLayout = computed(() => {
   };
 });
 
-// const dynamicInnerStyle = computed(() => {
-//   return {
-//     width: "calc(100% - 30px)",
-//     height: "calc(100vh - 120px)",
-//   };
-// });
-
 const preferenceSettingVisible = ref(false);
 </script>
 

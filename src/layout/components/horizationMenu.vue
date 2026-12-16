@@ -2,7 +2,7 @@
  * @FileDescription: 水平菜单
 -->
 <template>
-  <n-menu :options="menuStore.siderMenuTree" mode="horizontal" :icon-size="16" :responsive="true" key-field="key" />
+  <n-menu :options="menuStore.siderMenuTree" mode="horizontal" :icon-size="16" :responsive="true" key-field="key" children-field="children" />
 </template>
 
 <script setup lang="ts">
