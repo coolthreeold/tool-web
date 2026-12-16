@@ -1,5 +1,25 @@
+import type { MessageSource } from "@/api/ai";
+
 /** 一次流式问答用到的全部事件名 */
-export type SseEventName = "start" | "delta" | "done" | "error";
+export type SseEventName = "start" | "sources" | "delta" | "done" | "error";
+
+/**
+ * 一条引用出处。
+ * 直接复用消息上的 MessageSource：SSE 帧和消息字段必须是同一份结构，
+ * 否则「流式拿到一份、历史记录拿到另一份」，界面显示迟早对不上。
+ */
+export type SseSource = MessageSource;
+
+/**
+ * 出处列表，在正文之前下发。
+ * 放在前面发是为了让「参考来源」区域能在打字过程中就渲染出来，
+ * 用户不用等整段回答结束才知道答案是从哪来的。
+ */
+export interface SseSourcesPayload {
+  /** 改写后的检索词；与用户原话一致时不下发 */
+  query?: string;
+  sources: SseSource[];
+}
 
 export interface TokenUsage {
   promptTokens: number;

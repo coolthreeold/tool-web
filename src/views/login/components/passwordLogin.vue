@@ -23,9 +23,14 @@ defineOptions({
 });
 
 const formState = ref<LoginParams>({
-  username: "admin",
-  password: "admin"
+  username: "",
+  password: ""
 });
+
+if (import.meta.env.VITE_NODE_ENV === "development") {
+  formState.value.username = "admin";
+  formState.value.password = "admin";
+}
 
 const columns = ref<CustomFormColumn[]>([
   {

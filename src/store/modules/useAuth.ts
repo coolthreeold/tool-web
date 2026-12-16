@@ -78,7 +78,10 @@ export const useAuth = defineStore(
     persist: {
       key: AUTH_KEY,
       storage: localStorage,
-      pick: ["token", "userInfo"]
+      // permissions 必须一起持久化：之前只存 token/userInfo，
+      // 刷新页面后权限码变成空数组，所有「按权限码显示的按钮」都会消失（超管也一样）。
+      // 前端权限只决定「显示与否」，真正的拦截在后端守卫，所以落盘没有安全问题。
+      pick: ["token", "userInfo", "permissions", "isSuperAdmin"]
     }
   }
 );

@@ -1,8 +1,9 @@
-import { type SseStartPayload, type SseDeltaPayload, type SseDonePayload, type SseErrorPayload } from "./ai-protocal.ts";
+import { type SseStartPayload, type SseSourcesPayload, type SseDeltaPayload, type SseDonePayload, type SseErrorPayload } from "./ai-protocal.ts";
 
 export interface SSEHandlers {
   onOpen?(): void;
   onStart?(payload: SseStartPayload): void;
+  onSources?(payload: SseSourcesPayload): void;
   onDelta?(payload: SseDeltaPayload): void;
   onDone?(payload: SseDonePayload): void;
   onErrorFrame?(payload: SseErrorPayload): void;
@@ -24,15 +25,28 @@ export class SSEService<T> {
   private lastActivity = 0;
   private closing = false;
   private url: string = "";
+  /** 本次连接实际使用的路径：一次流只能打一个接口，重连必须打回同一个 */
+  private activeUrl: string = "";
   private token: string = "";
 
   constructor(url: string, token: string) {
     this.url = url;
+    this.activeUrl = url;
     this.token = token;
   }
 
-  connect(body: T, handlers: SSEHandlers) {
+  /** 登录态可能晚于实例创建（刷新页面时 token 从 localStorage 恢复），所以留个入口 */
+  setToken(token: string) {
+    this.token = token;
+  }
+
+  /**
+   * @param url 可选，按请求覆盖路径。新增一轮对话走 /ai/stream，重新生成走 /ai/regenerate；
+   *            两个接口的 SSE 帧完全一样，没必要维护两个 SSEService。
+   */
+  connect(body: T, handlers: SSEHandlers, url?: string) {
     this.abort();
+    this.activeUrl = url ?? this.url;
     this.closing = false;
     this.started = false;
     this.retryCount = 0;
@@ -65,7 +79,7 @@ export class SSEService<T> {
         Authorization: this.token
       };
 
-      const response = await fetch(`${import.meta.env.VITE_BASE_URL}/api${this.url}`, {
+      const response = await fetch(`${import.meta.env.VITE_BASE_URL}/api${this.activeUrl}`, {
         method: "POST",
         headers,
         body: JSON.stringify(body),
@@ -175,6 +189,10 @@ export class SSEService<T> {
       case "start":
         this.started = true;
         handlers.onStart?.(payload as SseStartPayload);
+        return false;
+      // 出处帧不结束流：它只是先把「答案从哪来」告诉界面，正文还要继续往下流
+      case "sources":
+        handlers.onSources?.(payload as SseSourcesPayload);
         return false;
       case "delta":
         handlers.onDelta?.(payload as SseDeltaPayload);

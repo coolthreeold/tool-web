@@ -71,9 +71,15 @@ export class HttpRequest {
             break;
           case 500:
           case 502:
-          case 503:
-            error.message = "服务异常，请稍后重试";
+          case 503: {
+            // 有后端 msg 就用后端 msg：对未知异常后端给的是「服务器内部错误」，
+            // 对可预期的错误给的是具体原因（例如「文件太大：单个文件上限 20MB…」）。
+            // 一律盖成「服务异常」等于把唯一能定位的线索扔掉，用户也没法自救。
+            const body = response.data as { msg?: unknown } | undefined;
+            const backendMsg = body && typeof body === "object" && typeof body.msg === "string" ? body.msg : "";
+            error.message = backendMsg || "服务异常，请稍后重试";
             break;
+          }
           default:
             error.message = (response.data as RESULT<unknown>).msg || "请求失败";
             break;
